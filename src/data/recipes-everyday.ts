@@ -9,6 +9,8 @@ const origin = "carlota";
 export const everydayRecipes: Recipe[] = [
   buildRecipe({
     slug: "fideos-arroz-pollo-verduras",
+    image: "/images/recipes/fideos-arroz-pollo-verduras.webp",
+    imageAlt: "Fideos de arroz con tiras de pollo, zanahoria y calabacín, y sésamo por encima, en un bol claro",
     name: "Fideos de arroz con pollo y tiras de verdura",
     summary: "Zanahoria y calabacín en tiras finísimas hechas con el pelador, pollo, salsa de soja y un poco de sésamo por encima.",
     origin, lastUpdated,
@@ -36,6 +38,8 @@ export const everydayRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "noquis-salteados-proteina-verduras",
+    image: "/images/recipes/noquis-salteados-proteina-verduras.webp",
+    imageAlt: "Ñoquis salteados con pollo, calabacín, zanahoria, espinaca, tomate y queso por encima",
     name: "Ñoquis salteados con proteína y verduras",
     summary: "La base son los ñoquis; el resto cambia según el día. El puerro, el calabacín y la espinaca le dan el mejor toque.",
     origin, lastUpdated,
@@ -64,6 +68,8 @@ export const everydayRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "bol-boniato-soja-texturizada",
+    image: "/images/recipes/bol-boniato-soja-texturizada.webp",
+    imageAlt: "Bol de boniato en dados con soja texturizada, calabacín, zanahoria, espinaca y tomate",
     name: "Bol de boniato con soja texturizada y verduras",
     summary: "Boniato tierno con soja texturizada bien dorada y la verdura que haya: calabacín, zanahoria, espinaca y a veces tomate.",
     origin, lastUpdated,
@@ -158,6 +164,8 @@ export const everydayRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "arroz-en-sarten",
+    image: "/images/recipes/arroz-en-sarten.webp",
+    imageAlt: "Arroz mezclado con carne picada, cebolla y pimiento rojo y verde en un plato",
     name: "Arroz todo junto en la sartén",
     summary: "Verdura, proteína, arroz y un poco de caldo de pollo en la misma sartén. Todo mezclado, nada de plato combinado.",
     origin, lastUpdated,

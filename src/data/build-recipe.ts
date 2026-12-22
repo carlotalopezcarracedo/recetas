@@ -13,6 +13,8 @@ export type QuickRecipeInput = {
   slug: string;
   name: string;
   summary: string;
+  image?: string;
+  imageAlt?: string;
   origin: NonNullable<Recipe["origin"]>;
   tags: string[];
   keywords?: string[];
@@ -54,6 +56,8 @@ export function buildRecipe(input: QuickRecipeInput): Recipe {
     slug,
     name: input.name,
     shortDescription: input.summary,
+    image: input.image,
+    imageAlt: input.imageAlt,
     origin: input.origin,
     approximate: true,
     mealTypes: input.mealTypes ?? ["comida", "cena"],
