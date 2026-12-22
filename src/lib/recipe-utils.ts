@@ -1,5 +1,5 @@
 import type { FoodId } from "@/data/foods";
-import { recipeMatchesFoods } from "@/lib/food-filter";
+import { isHomeRecipe, recipeMatchesFoods } from "@/lib/food-filter";
 import type { MealType, Recipe } from "@/types/recipe";
 
 export type RecipeFilters = {
@@ -8,6 +8,7 @@ export type RecipeFilters = {
   tags: string[];
   foods: FoodId[];
   origins: Array<NonNullable<Recipe["origin"]>>;
+  atHome: boolean;
   favoritesOnly: boolean;
 };
 
@@ -17,6 +18,7 @@ export const EMPTY_FILTERS: RecipeFilters = {
   tags: [],
   foods: [],
   origins: [],
+  atHome: false,
   favoritesOnly: false,
 };
 
@@ -100,6 +102,7 @@ export function filterRecipes(
     return (
       recipeMatchesFoods(recipe, filters.foods) &&
       matchesOrigin &&
+      (!filters.atHome || isHomeRecipe(recipe)) &&
       recipeMatchesQuery(recipe, query) &&
       matchesMeals &&
       matchesFlavor &&

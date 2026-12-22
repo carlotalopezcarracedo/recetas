@@ -5,7 +5,7 @@ import type { IngredientGroup, MealType, Recipe, RecipeIngredient, RecipeStep } 
 // así que añadir una receta consiste en escribir ingredientes, elecciones y pasos.
 
 type IngredientInput = Omit<RecipeIngredient, "id" | "groupId" | "sectionId">;
-type Extra = Pick<IngredientInput, "notes" | "optional">;
+type Extra = Pick<IngredientInput, "notes" | "optional" | "atHome">;
 type ChoiceInput = { title: string; instruction: string; pick: IngredientGroup["selection"]; options: IngredientInput[] };
 type StepInput = { title: string; text: string; minutes?: number; done?: string; warning?: string };
 
@@ -21,6 +21,9 @@ export type QuickRecipeInput = {
   minutes: { prep: number; cook: number };
   difficulty?: Recipe["difficulty"];
   mealTypes?: MealType[];
+  flavorType?: Recipe["flavorType"];
+  recipeKind?: Recipe["recipeKind"];
+  servings?: Recipe["servings"];
   tools: string[];
   ingredients: IngredientInput[];
   choices?: ChoiceInput[];
@@ -61,14 +64,15 @@ export function buildRecipe(input: QuickRecipeInput): Recipe {
     origin: input.origin,
     approximate: true,
     mealTypes: input.mealTypes ?? ["comida", "cena"],
-    flavorType: "salado",
+    flavorType: input.flavorType ?? "salado",
+    recipeKind: input.recipeKind,
     tags: input.tags,
     keywords: input.keywords,
     prepTimeMinutes: minutes.prep,
     cookTimeMinutes: minutes.cook,
     totalTimeMinutes: minutes.prep + minutes.cook,
     difficulty: input.difficulty ?? "facil",
-    servings: { amount: 1, unit: "raciones", unitSingular: "ración", scalable: true, min: 1, max: 6 },
+    servings: input.servings ?? { amount: 1, unit: "raciones", unitSingular: "ración", scalable: true, min: 1, max: 6 },
     tools: input.tools,
     ingredients: [
       ...input.ingredients.map((ingredient, index) => ({ ...ingredient, id: `${slug}-ingrediente-${index + 1}` })),
@@ -88,14 +92,13 @@ export function buildRecipe(input: QuickRecipeInput): Recipe {
 
 // Opciones que se repiten en muchas recetas, con su cantidad orientativa por ración.
 const proteins = {
-  pollo: g(130, "de pechuga o contramuslo de pollo en trozos", ["pollo"]),
-  cerdo: g(130, "de lomo o solomillo de cerdo en tiras", ["cerdo"]),
+  pollo: g(130, "de pechuga o contramuslo de pollo en trozos", ["pollo"], { notes: "Si ya está hervido y desmenuzado, usa unos 90 g y añádelo al final, solo para calentarlo." }),
+  cerdo: g(130, "de lomo o solomillo de cerdo en tiras", ["cerdo"], { notes: "Si ya está hervido y desmenuzado, usa unos 90 g y añádelo al final, solo para calentarlo." }),
   ternera: g(130, "de ternera en tiras o picada", ["ternera"]),
-  soja: g(30, "de soja texturizada (peso en seco)", ["soja-texturizada"], { notes: "Hidrátala 10 minutos en caldo caliente y escúrrela bien." }),
+  soja: g(30, "de soja texturizada (peso en seco)", ["soja-texturizada"], { notes: "La gruesa es la habitual; la fina, para boloñesas. Hidrátala 10 minutos en agua caliente con un cubito de caldo y escúrrela." }),
   langostinos: g(120, "de langostinos cocidos y pelados", ["langostinos"], { notes: "Ya vienen cocidos: añádelos al final, solo para calentarlos." }),
   huevo: u(2, "huevo", "huevos", "", ["huevo"]),
   atun: u(1, "lata", "latas", "de atún escurrido", ["atun"]),
-  garbanzos: g(150, "de garbanzos cocidos, enjuagados", ["garbanzos"]),
 };
 
 const vegetables = {

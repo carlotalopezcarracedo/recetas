@@ -43,6 +43,8 @@ export type RecipeIngredient = {
   sectionId?: string;
   /** Alimentos del catálogo que aporta; alimentan el filtro «¿Qué te apetece hoy?». */
   foods?: FoodId[];
+  /** Suele haberlo en casa tal cual, aunque sus alimentos sueltos no (p. ej., el sobre de sopa). */
+  atHome?: boolean;
 };
 
 export type IngredientGroup = {

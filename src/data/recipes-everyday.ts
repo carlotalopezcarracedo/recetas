@@ -20,10 +20,10 @@ export const everydayRecipes: Recipe[] = [
     tools: ["Pelador", "Sartén amplia o wok", "Bol para hidratar los fideos"],
     ingredients: [
       g(70, "de fideos de arroz", ["fideos-arroz"]),
-      g(130, "de pechuga de pollo en tiras", ["pollo"]),
+      g(130, "de pechuga de pollo en tiras", ["pollo"], { notes: "Si ya está hervido y desmenuzado, usa unos 90 g y añádelo al final, solo para calentarlo." }),
       u(1, "zanahoria", "zanahorias", "en tiras hechas con el pelador", ["zanahoria"]),
       u(0.5, "calabacín", "calabacines", "en tiras hechas con el pelador", ["calabacin"]),
-      t("un buen chorro", "de salsa de soja"),
+      t("un buen chorro", "de salsa de soja sin gluten"),
       t("un poquito", "de sésamo por encima", ["sesamo"]),
       oil,
     ],
@@ -79,7 +79,7 @@ export const everydayRecipes: Recipe[] = [
     tools: ["Sartén", "Microondas, horno o air fryer para el boniato"],
     ingredients: [
       g(200, "de boniato en dados", ["boniato"]),
-      g(30, "de soja texturizada (peso en seco)", ["soja-texturizada"], { notes: "Hidrátala 10 minutos en caldo caliente y escúrrela bien." }),
+      g(30, "de soja texturizada (peso en seco)", ["soja-texturizada"], { notes: "La gruesa. Hidrátala 10 minutos en agua caliente con un cubito de caldo y escúrrela." }),
       oil, salt,
     ],
     choices: [chooseVegetables("calabacin", "zanahoria", "espinaca", "tomate")],
@@ -104,7 +104,7 @@ export const everydayRecipes: Recipe[] = [
     ingredients: [
       g(40, "de arroz blanco (peso en seco)", ["arroz"]),
       g(25, "de quinoa tricolor (peso en seco)", ["quinoa"]),
-      t("un chorro", "de salsa de soja"),
+      t("un chorro", "de salsa de soja sin gluten"),
       t("un poco", "de sésamo", ["sesamo"]),
     ],
     choices: [
@@ -116,7 +116,7 @@ export const everydayRecipes: Recipe[] = [
           t("un trozo", "de puerro muy fino, salteado", ["puerro"]),
           u(0.5, "tomate", "tomates", "en dados", ["tomate"]),
           g(50, "de edamame congelado", ["edamame"], { notes: "Cuécelo según el paquete y pélalo si viene en vaina." }),
-          t("un poco", "de mango en dados"),
+          t("un poco", "de mango en dados", ["mango"]),
           t("unos pocos", "cacahuetes troceados", ["cacahuetes"]),
         ],
       },
@@ -148,7 +148,7 @@ export const everydayRecipes: Recipe[] = [
         options: [
           g(200, "de puerro, zanahoria y apio en tiras finas", ["puerro", "zanahoria", "apio"]),
           g(200, "de verdura fresca ya troceada para sopa", ["apio", "puerro", "zanahoria", "col"], { notes: "Suele llevar apio, puerro, zanahoria y col; cambia según la marca." }),
-          g(12, "de sopa juliana deshidratada", ["zanahoria", "patata", "puerro", "cebolla", "col", "apio"], { notes: "La de Trevijano lleva zanahoria, patata, chirivía, puerro, cebolla, col, apio y perejil." }),
+          g(12, "de sopa juliana deshidratada", ["zanahoria", "patata", "puerro", "cebolla", "col", "apio"], { atHome: true, notes: "La de Trevijano lleva zanahoria, patata, chirivía, puerro, cebolla, col, apio y perejil." }),
         ],
       },
       {

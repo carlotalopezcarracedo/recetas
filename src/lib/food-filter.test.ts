@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { FOODS, FOOD_IDS } from "@/data/foods";
+import { FOODS, FOOD_IDS, PAUSED_FOODS } from "@/data/foods";
 import { recipes } from "@/data/recipes";
-import { getAvailableFoods, getRecipeFoods, pickCombination, recipeMatchesFoods, splitByFoodMatch } from "@/lib/food-filter";
+import { getAvailableFoods, getRecipeFoods, isHomeRecipe, pickCombination, requiresPausedFood, recipeMatchesFoods, splitByFoodMatch } from "@/lib/food-filter";
 
 const bySlug = (slug: string) => {
   const recipe = recipes.find((item) => item.slug === slug);
@@ -53,5 +53,27 @@ describe("filtro por alimentos", () => {
       expect(foods).toContain("noquis");
       expect(foods).not.toContain("aceite");
     }
+  });
+
+  it("respeta lo que no sienta bien: ni garbanzos ni alubias enteros", () => {
+    const text = recipes.map((recipe) => [recipe.slug, ...recipe.ingredients.map((ingredient) => ingredient.name)].join(" "));
+    expect(text.filter((value) => /garbanzos|alubias|guacamole/i.test(value))).toEqual([]);
+  });
+
+  it("distingue lo que se puede hacer con lo que suele haber en casa", () => {
+    expect(isHomeRecipe(bySlug("noquis-bolonesa-soja"))).toBe(true);
+    expect(isHomeRecipe(bySlug("sopa-juliana"))).toBe(true);
+    expect(isHomeRecipe(bySlug("curry-coco-arroz"))).toBe(false);
+    expect(isHomeRecipe(bySlug("salteado-col-cerdo-fideos"))).toBe(false);
+  });
+
+  it("prefiere soja para cenar y no propone lo que está en pausa", () => {
+    for (let run = 0; run < 50; run += 1) {
+      expect(pickCombination(bySlug("noquis-salteados-proteina-verduras"), [], ["soja-texturizada"])).toContain("soja-texturizada");
+      expect(pickCombination(bySlug("noquis-salteados-proteina-verduras"), ["cerdo"], ["soja-texturizada"])).toContain("cerdo");
+      expect(pickCombination(bySlug("boniato-relleno"), []).some((food) => PAUSED_FOODS.has(food))).toBe(false);
+    }
+    expect(requiresPausedFood(bySlug("bandeja-salmon-boniato-brocoli"))).toBe(true);
+    expect(requiresPausedFood(bySlug("boniato-relleno"))).toBe(false);
   });
 });

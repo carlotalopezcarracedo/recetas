@@ -1,8 +1,27 @@
-import { FOOD_GROUPS, FOODS, type FoodId } from "@/data/foods";
+import { FOOD_GROUPS, FOODS, HOME_FOODS, PAUSED_FOODS, type FoodId } from "@/data/foods";
 import type { Recipe, RecipeIngredient } from "@/types/recipe";
 
 export function getRecipeFoods(recipe: Recipe): Set<FoodId> {
   return new Set(recipe.ingredients.flatMap((ingredient) => ingredient.foods ?? []));
+}
+
+const isAtHome = (ingredient: RecipeIngredient) => ingredient.atHome || (ingredient.foods ?? []).every((food) => HOME_FOODS.has(food));
+
+/** Se puede hacer con lo que suele haber en casa, eligiendo bien entre las alternativas. */
+export function isHomeRecipe(recipe: Recipe): boolean {
+  const required = recipe.ingredients.filter((ingredient) => !ingredient.optional);
+  return (
+    required.filter((ingredient) => !ingredient.groupId).every(isAtHome) &&
+    (recipe.ingredientGroups ?? []).every(({ id }) => {
+      const options = required.filter((ingredient) => ingredient.groupId === id);
+      return options.length === 0 || options.some(isAtHome);
+    })
+  );
+}
+
+/** Necesita algo que ahora mismo no apetece, sin alternativa posible. */
+export function requiresPausedFood(recipe: Recipe): boolean {
+  return recipe.ingredients.some((ingredient) => !ingredient.optional && !ingredient.groupId && ingredient.foods?.some((food) => PAUSED_FOODS.has(food)));
 }
 
 /** Entre grupos se exige todo; dentro de un grupo basta con que la receta admita uno. */
@@ -54,13 +73,22 @@ function shuffle<T>(items: readonly T[], random: () => number): T[] {
   return result;
 }
 
-/** Propone una versión concreta de una receta flexible, respetando lo que se haya marcado. */
-export function pickCombination(recipe: Recipe, selected: readonly FoodId[], random: () => number = Math.random): FoodId[] {
+/**
+ * Propone una versión concreta de una receta flexible. Manda lo que se haya marcado; después,
+ * lo preferido para ese momento del día, y después lo que suele haber en casa y apetece.
+ */
+export function pickCombination(recipe: Recipe, selected: readonly FoodId[], preferred: readonly FoodId[] = [], random: () => number = Math.random): FoodId[] {
+  const rank = (ingredient: RecipeIngredient) => {
+    const foods = ingredient.foods ?? [];
+    if (foods.some((food) => preferred.includes(food))) return 0;
+    return isAtHome(ingredient) && !foods.some((food) => PAUSED_FOODS.has(food)) ? 1 : 2;
+  };
   const isWanted = (ingredient: RecipeIngredient) => ingredient.foods?.some((food) => selected.includes(food)) ?? false;
   const chosen = recipe.ingredients.filter((ingredient) => !ingredient.groupId && (!ingredient.optional || isWanted(ingredient)));
 
   for (const group of recipe.ingredientGroups ?? []) {
-    const options = shuffle(recipe.ingredients.filter((ingredient) => ingredient.groupId === group.id && ingredient.foods?.length), random);
+    const options = shuffle(recipe.ingredients.filter((ingredient) => ingredient.groupId === group.id && ingredient.foods?.length), random)
+      .sort((a, b) => rank(a) - rank(b));
     const wanted = options.filter(isWanted);
     if (group.selection === "one") {
       const option = wanted[0] ?? options[0];

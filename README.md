@@ -62,7 +62,8 @@ No hay que modificar rutas ni componentes: `/recetas/[slug]`, el buscador y el s
 ### Recetas del día a día e ideas (formato corto)
 
 - `src/data/recipes-everyday.ts`: los platos que Carlota hace de verdad (`origin: "carlota"`).
-- `src/data/recipes-ideas.ts`: ideas por probar (`origin: "idea"`), marcadas así en la web.
+- `src/data/recipes-basics.ts`: lo que deja preparado (caldo en cubitos, carne desmenuzada, topping).
+- `src/data/recipes-ideas.ts`, `recipes-ideas-pantry.ts` y `recipes-ideas-sweet.ts`: ideas por probar (`origin: "idea"`), marcadas así en la web.
 
 Ambas usan `buildRecipe`, de `src/data/build-recipe.ts`, que genera los IDs y ofrece opciones ya preparadas con `chooseProtein("pollo", "soja")` y `chooseVegetables("puerro", "calabacin")`. Todas se marcan como `approximate`: la ficha avisa de que cantidades y tiempos son orientativos.
 
@@ -70,7 +71,9 @@ Ambas usan `buildRecipe`, de `src/data/build-recipe.ts`, que genera los IDs y of
 
 Los alimentos están en `src/data/foods.ts`, agrupados en proteína, carbohidrato, verdura y grasa. Cada ingrediente declara los que aporta (`foods: ["pollo"]`) y la receta aparece sola en el filtro, también por sus alternativas. Entre grupos se exige todo; dentro de un grupo basta con uno, y las recetas que admiten todo lo marcado salen primero.
 
-Regla de la casa, comprobada en las pruebas: el arroz nunca lleva soja texturizada.
+Lo que no suele haber en casa y lo que está «en pausa» (ahora, el pescado) se edita también en `foods.ts`.
+
+Reglas de la casa, comprobadas en las pruebas: el arroz nunca lleva soja texturizada y no hay garbanzos ni alubias enteros.
 
 ## Modificar una receta
 

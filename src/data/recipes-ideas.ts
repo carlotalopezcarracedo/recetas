@@ -4,12 +4,13 @@ import type { Recipe } from "@/types/recipe";
 // Ideas para cuando no se ocurre nada: parten de lo que suele haber en casa de Carlota
 // y de su forma de cocinar, con todo mezclado. No están probadas por ella. Cuando una se
 // quede en el repertorio, cambia su `origin` a "carlota".
-// Regla de la casa: el arroz nunca lleva soja texturizada.
+// Reglas de la casa: el arroz nunca lleva soja texturizada, y ni garbanzos ni alubias enteros
+// (la harina de garbanzo sí). El guacamole comprado se evita: lleva chile y ajo.
 const lastUpdated = "2026-12-22";
 const origin = "idea";
 
 const rice = g(70, "de arroz (peso en seco)", ["arroz"]);
-const soySauce = t("un chorro", "de salsa de soja");
+const soySauce = t("un chorro", "de salsa de soja sin gluten");
 const crushedTomato = g(150, "de tomate triturado", ["tomate"]);
 const noPink = "La carne no queda rosa por dentro.";
 const flakes = "El pescado se separa en lascas y ya no está translúcido.";
@@ -41,11 +42,11 @@ export const ideaRecipes: Recipe[] = [
     origin, lastUpdated, tags: ["sartén", "con verduras", "con salsa"], keywords: ["indio", "tailandés"],
     minutes: { prep: 10, cook: 20 }, tools: ["Sartén honda", "Cazo"],
     ingredients: [rice, ml(120, "de leche de coco", ["leche-coco"]), t("1 cucharadita", "de curry en polvo"), oil, salt],
-    choices: [chooseProtein("pollo", "langostinos", "garbanzos", "cerdo"), chooseVegetables("calabacin", "zanahoria", "pimiento", "espinaca", "cebolla")],
+    choices: [chooseProtein("pollo", "langostinos", "cerdo"), chooseVegetables("calabacin", "zanahoria", "pimiento", "espinaca", "cebolla")],
     steps: [
       { title: "Pon el arroz", text: "Cuécelo aparte según el paquete.", minutes: 15 },
       { title: "Dora y sofríe", text: "Dora la carne si la usas, añade la verdura y rehoga. Agrega el curry y remueve un minuto.", minutes: 8 },
-      { title: "Añade el coco", text: "Vierte la leche de coco y cuece a fuego suave. Los garbanzos van ahora; los langostinos, en el último minuto.", minutes: 8, done: "La salsa ha espesado y la carne no queda rosa por dentro." },
+      { title: "Añade el coco", text: "Vierte la leche de coco y cuece a fuego suave. Los langostinos, en el último minuto.", minutes: 8, done: "La salsa ha espesado y la carne no queda rosa por dentro." },
       { title: "Mezcla", text: "Sirve con el arroz, o mételo directamente en la sartén." },
     ],
   }),
@@ -114,25 +115,6 @@ export const ideaRecipes: Recipe[] = [
     ],
   }),
   buildRecipe({
-    slug: "garbanzos-espinacas-tomate",
-    image: "/images/recipes/garbanzos-espinacas-tomate.webp",
-    imageAlt: "Garbanzos en salsa de tomate con espinacas y un huevo a la plancha encima",
-    name: "Garbanzos con espinacas y tomate",
-    summary: "Un bote de garbanzos, un par de puñados de espinaca y diez minutos de sartén.",
-    origin, lastUpdated, tags: ["sartén", "rápida", "con verduras", "vegetariana"], keywords: ["legumbre", "comino"],
-    minutes: { prep: 5, cook: 12 }, difficulty: "muy-facil", tools: ["Sartén"],
-    ingredients: [
-      g(200, "de garbanzos cocidos, enjuagados", ["garbanzos"]), u(2, "puñado", "puñados", "de espinaca fresca", ["espinaca"]), g(120, "de tomate triturado", ["tomate"]),
-      g(40, "de cebolla picada", ["cebolla"]), t("una pizca", "de comino y pimentón"), oil, salt,
-      u(1, "huevo", "huevos", "cocido o a la plancha", ["huevo"], { optional: true }),
-    ],
-    steps: [
-      { title: "Haz el sofrito", text: "Rehoga la cebolla, añade las especias fuera del fuego y después el tomate.", minutes: 7 },
-      { title: "Añade los garbanzos", text: "Deja que se calienten y aplasta unos cuantos para espesar.", minutes: 4 },
-      { title: "Termina con la espinaca", text: "Remueve hasta que se reduzca. Pon el huevo encima si quieres más proteína." },
-    ],
-  }),
-  buildRecipe({
     slug: "bol-quinoa-salmon-aguacate",
     image: "/images/recipes/bol-quinoa-salmon-aguacate.webp",
     imageAlt: "Bol de quinoa con lascas de salmón, calabacín, zanahoria y láminas de aguacate con sésamo",
@@ -174,7 +156,7 @@ export const ideaRecipes: Recipe[] = [
     summary: "Como tus fideos de siempre, pero con una salsa cremosa de cacahuete y soja.",
     origin, lastUpdated, tags: ["sartén", "rápida", "con verduras", "con salsa"], keywords: ["pad thai", "satay", "noodles"],
     minutes: { prep: 10, cook: 12 }, tools: ["Sartén amplia", "Pelador"],
-    ingredients: [g(70, "de fideos de arroz", ["fideos-arroz"]), u(1, "cucharada", "cucharadas", "de crema de cacahuete", ["cacahuetes"]), soySauce, t("unas gotas", "de limón o lima"), t("unos pocos", "cacahuetes troceados", ["cacahuetes"], { optional: true }), oil],
+    ingredients: [g(70, "de fideos de arroz", ["fideos-arroz"]), u(1, "cucharada", "cucharadas", "de crema de cacahuete", ["cacahuetes"]), soySauce, t("unas gotas", "de limón o lima", undefined, { optional: true }), t("unos pocos", "cacahuetes troceados", ["cacahuetes"], { optional: true }), oil],
     choices: [chooseProtein("cerdo", "pollo", "langostinos", "soja", "huevo"), chooseVegetables("zanahoria", "calabacin", "pimiento", "puerro")],
     steps: [
       { title: "Mezcla la salsa", text: "Bate la crema de cacahuete con la soja, el limón y agua caliente hasta que quede fluida." },
@@ -312,20 +294,6 @@ export const ideaRecipes: Recipe[] = [
       { title: "Saltea la verdura", text: "Primero la zanahoria y al final la espinaca. Retira.", minutes: 4 },
       { title: "Haz la ternera", text: "A fuego fuerte, desmenuzándola, con la salsa de soja al final.", minutes: 6, done: noPink },
       { title: "Monta", text: "Arroz, ternera y verdura, con el huevo a la plancha encima y sésamo. Rompe la yema y mezcla." },
-    ],
-  }),
-  buildRecipe({
-    slug: "ensalada-garbanzos-atun",
-    image: "/images/recipes/ensalada-garbanzos-atun.webp",
-    imageAlt: "Ensalada de garbanzos con atún, tomate, aguacate, pepino y zanahoria",
-    name: "Ensalada de garbanzos con atún y aguacate",
-    summary: "Sin encender el fuego: abrir, cortar, mezclar y listo.",
-    origin, lastUpdated, tags: ["rápida", "sin cocinar", "con verduras"], keywords: ["fría", "verano", "legumbre"],
-    minutes: { prep: 10, cook: 0 }, difficulty: "muy-facil", tools: ["Bol"],
-    ingredients: [g(180, "de garbanzos cocidos, enjuagados", ["garbanzos"]), u(1, "lata", "latas", "de atún escurrido", ["atun"]), u(1, "tomate", "tomates", "en dados", ["tomate"]), u(0.5, "aguacate", "aguacates", "", ["aguacate"]), u(0.5, "pepino", "pepinos", "", ["pepino"], { optional: true }), u(0.5, "zanahoria", "zanahorias", "rallada", ["zanahoria"], { optional: true }), t("un chorrito", "de limón o vinagre"), oil, salt],
-    steps: [
-      { title: "Corta", text: "Trocea la verdura y el aguacate en dados parecidos a los garbanzos." },
-      { title: "Mezcla", text: "Junta todo y aliña con aceite, limón y sal." },
     ],
   }),
   buildRecipe({

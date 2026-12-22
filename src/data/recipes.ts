@@ -1,5 +1,8 @@
 import { everydayRecipes } from "@/data/recipes-everyday";
+import { basicRecipes } from "@/data/recipes-basics";
 import { ideaRecipes } from "@/data/recipes-ideas";
+import { pantryIdeas } from "@/data/recipes-ideas-pantry";
+import { sweetIdeas } from "@/data/recipes-ideas-sweet";
 import type { Recipe } from "@/types/recipe";
 import { validateRecipes } from "@/lib/validate-recipes";
 
@@ -42,8 +45,8 @@ const detailedRecipes: Recipe[] = [
       { id: "biz-proteina", displayQuantity: "1 cucharadita pequeña", name: "proteína en polvo" },
       { id: "biz-avena", foods: ["avena"], displayQuantity: "3 cucharaditas pequeñas", name: "harina de avena" },
       { id: "biz-bicarbonato", displayQuantity: "aprox. 1/4 de cucharadita pequeña", name: "bicarbonato" },
-      { id: "biz-cacao", displayQuantity: "al gusto", name: "cacao puro en polvo", optional: true },
-      { id: "biz-chocolate", displayQuantity: "al gusto", name: "chocolate troceado o pepitas", optional: true },
+      { id: "biz-cacao", foods: ["chocolate"], displayQuantity: "al gusto", name: "cacao puro en polvo", optional: true },
+      { id: "biz-chocolate", foods: ["chocolate"], displayQuantity: "al gusto", name: "chocolate troceado o pepitas", optional: true },
       { id: "biz-frutos-secos", foods: ["frutos-secos"], displayQuantity: "al gusto", name: "frutos secos troceados", optional: true },
       { id: "biz-otros", displayQuantity: "al gusto", name: "otros añadidos compatibles", optional: true },
     ],
@@ -124,6 +127,7 @@ const detailedRecipes: Recipe[] = [
       { name: "Pepitas", description: "Añade chocolate troceado o pepitas de chocolate." },
       { name: "Frutos secos", description: "Añade frutos secos troceados." },
       { name: "Chocolate y frutos secos", description: "Combina ambos añadidos." },
+      { name: "De chocolate con mango y pistachos", description: "Haz la versión de chocolate y sírvela con mango, pistachos y un poco de queso fresco batido." },
     ],
     isFeatured: true,
     version: "1.0",
@@ -298,7 +302,7 @@ const detailedRecipes: Recipe[] = [
       },
     ],
     ingredients: [
-      { id: "tarta-queso-fresco", quantity: 125, unit: "g", name: "de queso fresco batido" },
+      { id: "tarta-queso-fresco", foods: ["queso-fresco"], quantity: 125, unit: "g", name: "de queso fresco batido" },
       {
         id: "tarta-huevo", foods: ["huevo"],
         quantity: 1,
@@ -767,15 +771,15 @@ const detailedRecipes: Recipe[] = [
       { id: "avena-sal", displayQuantity: "una pizca", name: "de sal", scalable: false, sectionId: "avena-seccion-base" },
       { id: "avena-claras", foods: ["huevo"], displayQuantity: "las necesarias para cubrir completamente la avena en cada ciclo", name: "de claras de huevo", notes: "Se añaden en varias tandas; la cantidad total depende del bol, la absorción y los ciclos.", scalable: false, sectionId: "avena-seccion-base" },
       { id: "avena-leche-inicial", quantity: 1, unit: "cucharadita de postre aprox.", unitPlural: "cucharaditas de postre aprox.", name: "de leche para la primera mezcla", notes: "Debe ser un chorrito pequeño.", sectionId: "avena-seccion-base" },
-      { id: "avena-arandanos", displayQuantity: "un pequeño puñado o al gusto", name: "de arándanos congelados", scalable: false, sectionId: "avena-seccion-fruta" },
+      { id: "avena-arandanos", foods: ["arandanos"], displayQuantity: "un pequeño puñado o al gusto", name: "de arándanos congelados", scalable: false, sectionId: "avena-seccion-fruta" },
       { id: "avena-leche-final", displayQuantity: "un chorro", name: "de leche fría", notes: "Enfría ligeramente, aporta humedad e integra el jugo de la fruta.", scalable: false, sectionId: "avena-seccion-acabado" },
       { id: "avena-top-cacahuetes", foods: ["cacahuetes"], displayQuantity: "al gusto", name: "cacahuetes", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
       { id: "avena-top-avellanas", foods: ["frutos-secos"], displayQuantity: "al gusto", name: "avellanas", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
       { id: "avena-top-almendras", foods: ["frutos-secos"], displayQuantity: "al gusto", name: "almendras", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
       { id: "avena-top-pistachos", foods: ["frutos-secos"], displayQuantity: "al gusto", name: "pistachos", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
       { id: "avena-top-frutos-secos", displayQuantity: "al gusto", name: "otros frutos secos", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
-      { id: "avena-top-chocolate", displayQuantity: "al gusto", name: "chocolate troceado", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
-      { id: "avena-top-pepitas", displayQuantity: "al gusto", name: "pepitas de chocolate", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
+      { id: "avena-top-chocolate", foods: ["chocolate"], displayQuantity: "al gusto", name: "chocolate troceado", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
+      { id: "avena-top-pepitas", foods: ["chocolate"], displayQuantity: "al gusto", name: "pepitas de chocolate", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
       { id: "avena-top-otros", displayQuantity: "al gusto", name: "otros toppings compatibles", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
     ],
     stepSections: [
@@ -961,7 +965,7 @@ const detailedRecipes: Recipe[] = [
       { id: "bolitas-cilantro", displayQuantity: "una pequeña cantidad", name: "de cilantro", scalable: false, groupId: "bolitas-hierbas", sectionId: "bolitas-seccion-principal" },
       { id: "bolitas-perejil", displayQuantity: "una pequeña cantidad", name: "de perejil", scalable: false, groupId: "bolitas-hierbas", sectionId: "bolitas-seccion-principal" },
       { id: "bolitas-mazorca", foods: ["maiz"], quantity: 2, unit: "trozos", name: "de mazorca congelada cortada en cuartos", notes: "Equivalen aproximadamente a media mazorca; comprobar las instrucciones del fabricante.", optional: true, sectionId: "bolitas-seccion-acompanamiento" },
-      { id: "bolitas-salsa-queso", quantity: 2, unit: "cucharaditas de postre", name: "de queso fresco batido", sectionId: "bolitas-seccion-salsa" },
+      { id: "bolitas-salsa-queso", foods: ["queso-fresco"], quantity: 2, unit: "cucharaditas de postre", name: "de queso fresco batido", sectionId: "bolitas-seccion-salsa" },
       { id: "bolitas-salsa-leche", displayQuantity: "un chorrito", name: "de leche", scalable: false, sectionId: "bolitas-seccion-salsa" },
       { id: "bolitas-salsa-oregano", displayQuantity: "una pequeña cantidad", name: "de orégano", scalable: false, sectionId: "bolitas-seccion-salsa" },
       { id: "bolitas-salsa-sal", displayQuantity: "al gusto", name: "de sal", scalable: false, sectionId: "bolitas-seccion-salsa" },
@@ -1285,7 +1289,7 @@ const detailedRecipes: Recipe[] = [
   },
 ];
 
-export const recipes: Recipe[] = [...everydayRecipes, ...detailedRecipes, ...ideaRecipes];
+export const recipes: Recipe[] = [...everydayRecipes, ...detailedRecipes, ...pantryIdeas, ...sweetIdeas, ...ideaRecipes, ...basicRecipes];
 
 export function getRecipeBySlug(slug: string): Recipe | undefined {
   return recipes.find((recipe) => recipe.slug === slug);
