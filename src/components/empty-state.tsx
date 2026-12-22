@@ -7,7 +7,7 @@ export function EmptyState({ favoritesOnly = false }: EmptyStateProps) {
     <div className="empty-state">
       <SearchX aria-hidden="true" size={34} />
       <h2>{favoritesOnly ? "Todavía no hay favoritas" : "Aquí no hay ni una miga"}</h2>
-      <p>{favoritesOnly ? "Marca una receta con el corazón y aparecerá aquí." : "Prueba otra búsqueda o quita algún filtro."}</p>
+      <p>{favoritesOnly ? "Marca una receta con el corazón y aparecerá aquí." : "Prueba otra búsqueda o quita algún filtro o ingrediente."}</p>
     </div>
   );
 }

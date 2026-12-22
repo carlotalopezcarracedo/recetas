@@ -1,9 +1,12 @@
+import { everydayRecipes } from "@/data/recipes-everyday";
+import { ideaRecipes } from "@/data/recipes-ideas";
 import type { Recipe } from "@/types/recipe";
 import { validateRecipes } from "@/lib/validate-recipes";
 
-// Para añadir una receta, duplica la plantilla de recipe-template.ts, rellénala
-// y agrégala a este array. La interfaz no necesita ningún cambio.
-export const recipes: Recipe[] = [
+// Recetas afinadas, con todo el detalle. Para añadir una, duplica la plantilla de
+// recipe-template.ts. Las del día a día van en recipes-everyday.ts y las ideas por
+// probar en recipes-ideas.ts, con un formato más corto.
+const detailedRecipes: Recipe[] = [
   {
     id: "recipe-bizcocho-microondas",
     slug: "bizcocho-microondas",
@@ -33,15 +36,15 @@ export const recipes: Recipe[] = [
       "Microondas",
     ],
     ingredients: [
-      { id: "biz-huevo", displayQuantity: "1", name: "huevo" },
+      { id: "biz-huevo", foods: ["huevo"], displayQuantity: "1", name: "huevo" },
       { id: "biz-vainilla", displayQuantity: "1 chorro", name: "esencia de vainilla", notes: "Cantidad deliberadamente aproximada" },
       { id: "biz-sal", displayQuantity: "1 pizca", name: "sal", notes: "Cantidad deliberadamente aproximada" },
       { id: "biz-proteina", displayQuantity: "1 cucharadita pequeña", name: "proteína en polvo" },
-      { id: "biz-avena", displayQuantity: "3 cucharaditas pequeñas", name: "harina de avena" },
+      { id: "biz-avena", foods: ["avena"], displayQuantity: "3 cucharaditas pequeñas", name: "harina de avena" },
       { id: "biz-bicarbonato", displayQuantity: "aprox. 1/4 de cucharadita pequeña", name: "bicarbonato" },
       { id: "biz-cacao", displayQuantity: "al gusto", name: "cacao puro en polvo", optional: true },
       { id: "biz-chocolate", displayQuantity: "al gusto", name: "chocolate troceado o pepitas", optional: true },
-      { id: "biz-frutos-secos", displayQuantity: "al gusto", name: "frutos secos troceados", optional: true },
+      { id: "biz-frutos-secos", foods: ["frutos-secos"], displayQuantity: "al gusto", name: "frutos secos troceados", optional: true },
       { id: "biz-otros", displayQuantity: "al gusto", name: "otros añadidos compatibles", optional: true },
     ],
     steps: [
@@ -156,12 +159,12 @@ export const recipes: Recipe[] = [
       "Plato para las crepes terminadas",
     ],
     ingredients: [
-      { id: "crepes-claras", displayQuantity: "aprox. 3 dedos de altura", name: "claras de huevo", notes: "Medidos desde la base del shaker o vaso" },
+      { id: "crepes-claras", foods: ["huevo"], displayQuantity: "aprox. 3 dedos de altura", name: "claras de huevo", notes: "Medidos desde la base del shaker o vaso" },
       { id: "crepes-leche", displayQuantity: "1 chorrito pequeño", name: "leche", notes: "Aproximadamente una cucharada sopera generosa" },
       { id: "crepes-sal", displayQuantity: "1 pizca", name: "sal", notes: "Cantidad aproximada" },
       { id: "crepes-vainilla", displayQuantity: "1 chorrito pequeño", name: "esencia de vainilla", notes: "Cantidad aproximada" },
       { id: "crepes-harina", displayQuantity: "2 cucharaditas pequeñas", name: "harina de trigo blanca común" },
-      { id: "crepes-aceite", displayQuantity: "una pequeña cantidad", name: "aceite de oliva virgen extra", notes: "Para engrasar toda la sartén; cantidad aproximada" },
+      { id: "crepes-aceite", foods: ["aceite"], displayQuantity: "una pequeña cantidad", name: "aceite de oliva virgen extra", notes: "Para engrasar toda la sartén; cantidad aproximada" },
     ],
     steps: [
       {
@@ -297,7 +300,7 @@ export const recipes: Recipe[] = [
     ingredients: [
       { id: "tarta-queso-fresco", quantity: 125, unit: "g", name: "de queso fresco batido" },
       {
-        id: "tarta-huevo",
+        id: "tarta-huevo", foods: ["huevo"],
         quantity: 1,
         unit: "huevo batido",
         unitPlural: "huevos batidos",
@@ -321,7 +324,7 @@ export const recipes: Recipe[] = [
         notes: "Ligeramente colmada. No usar harina de maíz precocida para arepas.",
       },
       {
-        id: "tarta-queso-mozzarella",
+        id: "tarta-queso-mozzarella", foods: ["mozzarella"],
         displayQuantity: "una cantidad muy pequeña (aprox. 1 cucharadita de postre)",
         name: "mozzarella",
         notes: "Ajustar de forma aproximada; desmenuzar extremadamente bien.",
@@ -330,7 +333,7 @@ export const recipes: Recipe[] = [
         groupId: "queso-adicional",
       },
       {
-        id: "tarta-queso-camembert",
+        id: "tarta-queso-camembert", foods: ["otros-quesos"],
         displayQuantity: "una cantidad muy pequeña (aprox. 1 cucharadita de postre)",
         name: "Camembert",
         notes: "Ajustar de forma aproximada; trocear extremadamente bien.",
@@ -339,7 +342,7 @@ export const recipes: Recipe[] = [
         groupId: "queso-adicional",
       },
       {
-        id: "tarta-queso-feta",
+        id: "tarta-queso-feta", foods: ["otros-quesos"],
         displayQuantity: "una cantidad muy pequeña (aprox. 1 cucharadita de postre)",
         name: "queso feta",
         notes: "Ajustar de forma aproximada; desmenuzar extremadamente bien.",
@@ -531,13 +534,13 @@ export const recipes: Recipe[] = [
       },
     ],
     ingredients: [
-      { id: "tortilla-patata", quantity: 1, unit: "patata mediana", unitPlural: "patatas medianas", name: "pelada y cortada", notes: "En rodajas o cubos pequeños." },
-      { id: "tortilla-soja", quantity: 1, unit: "cucharada sopera grande", unitPlural: "cucharadas soperas grandes", name: "de soja texturizada fina, triturada o en polvo" },
-      { id: "tortilla-huevo", quantity: 1, unit: "huevo entero", unitPlural: "huevos enteros", name: "para la mezcla" },
+      { id: "tortilla-patata", foods: ["patata"], quantity: 1, unit: "patata mediana", unitPlural: "patatas medianas", name: "pelada y cortada", notes: "En rodajas o cubos pequeños." },
+      { id: "tortilla-soja", foods: ["soja-texturizada"], quantity: 1, unit: "cucharada sopera grande", unitPlural: "cucharadas soperas grandes", name: "de soja texturizada fina, triturada o en polvo" },
+      { id: "tortilla-huevo", foods: ["huevo"], quantity: 1, unit: "huevo entero", unitPlural: "huevos enteros", name: "para la mezcla" },
       { id: "tortilla-claras", displayQuantity: "un chorrito", name: "claras de huevo", optional: true, scalable: false, notes: "Solo cuando haya disponibles; ajustar proporcionalmente." },
       { id: "tortilla-leche", displayQuantity: "la necesaria para corregir la textura", name: "leche", scalable: false },
       { id: "tortilla-agua", displayQuantity: "la necesaria para corregir la textura", name: "agua", scalable: false },
-      { id: "tortilla-aceite", displayQuantity: "una pequeña cantidad para engrasar", name: "aceite de oliva virgen extra", scalable: false },
+      { id: "tortilla-aceite", foods: ["aceite"], displayQuantity: "una pequeña cantidad para engrasar", name: "aceite de oliva virgen extra", scalable: false },
       { id: "tortilla-sal", displayQuantity: "al gusto", name: "sal", scalable: false },
       { id: "tortilla-curcuma", displayQuantity: "una pequeña cantidad", name: "cúrcuma", scalable: false },
       { id: "tortilla-oregano", displayQuantity: "una pequeña cantidad", name: "orégano", notes: "Hierba recomendada.", scalable: false },
@@ -550,9 +553,9 @@ export const recipes: Recipe[] = [
         optional: true,
         notes: "Ayuda a que aumente ligeramente de volumen; no excederse.",
       },
-      { id: "tortilla-brocoli", quantity: 4, unit: "ramillete", unitPlural: "ramilletes", name: "de brócoli", notes: "Puede ser congelado.", groupId: "verdura" },
-      { id: "tortilla-espinaca", displayQuantity: "aprox. 4 cubos", name: "espinaca congelada", notes: "El tamaño de los cubos puede variar; ajustar proporcionalmente.", scalable: false, groupId: "verdura" },
-      { id: "tortilla-calabacin", quantity: 0.5, unit: "calabacín mediano", unitPlural: "calabacines medianos", name: "cortado muy fino", notes: "Cocinado previamente si hace falta.", groupId: "verdura" },
+      { id: "tortilla-brocoli", foods: ["brocoli"], quantity: 4, unit: "ramillete", unitPlural: "ramilletes", name: "de brócoli", notes: "Puede ser congelado.", groupId: "verdura" },
+      { id: "tortilla-espinaca", foods: ["espinaca"], displayQuantity: "aprox. 4 cubos", name: "espinaca congelada", notes: "El tamaño de los cubos puede variar; ajustar proporcionalmente.", scalable: false, groupId: "verdura" },
+      { id: "tortilla-calabacin", foods: ["calabacin"], quantity: 0.5, unit: "calabacín mediano", unitPlural: "calabacines medianos", name: "cortado muy fino", notes: "Cocinado previamente si hace falta.", groupId: "verdura" },
       { id: "tortilla-otra-verdura", displayQuantity: "una cantidad adecuada", name: "otra verdura compatible", scalable: false, notes: "Ajustar el tratamiento y la humedad.", groupId: "verdura" },
       { id: "tortilla-perejil", displayQuantity: "una pequeña cantidad", name: "perejil", optional: true, scalable: false, groupId: "hierba-alternativa" },
       { id: "tortilla-cilantro", displayQuantity: "una pequeña cantidad", name: "cilantro", optional: true, scalable: false, groupId: "hierba-alternativa" },
@@ -758,18 +761,18 @@ export const recipes: Recipe[] = [
       },
     ],
     ingredients: [
-      { id: "avena-copos-finos", quantity: 2, unit: "cucharaditas de postre", name: "de copos de avena finos o partidos", notes: "En la cocina de referencia son los del recipiente pequeño, transparente y cuadrado.", sectionId: "avena-seccion-base" },
-      { id: "avena-copos-gruesos", quantity: 3, unit: "cucharaditas de postre", name: "de copos de avena gruesos", notes: "En la cocina de referencia son los del recipiente circular de cristal.", sectionId: "avena-seccion-base" },
+      { id: "avena-copos-finos", foods: ["avena"], quantity: 2, unit: "cucharaditas de postre", name: "de copos de avena finos o partidos", notes: "En la cocina de referencia son los del recipiente pequeño, transparente y cuadrado.", sectionId: "avena-seccion-base" },
+      { id: "avena-copos-gruesos", foods: ["avena"], quantity: 3, unit: "cucharaditas de postre", name: "de copos de avena gruesos", notes: "En la cocina de referencia son los del recipiente circular de cristal.", sectionId: "avena-seccion-base" },
       { id: "avena-vainilla", displayQuantity: "un chorrito", name: "de esencia de vainilla", scalable: false, sectionId: "avena-seccion-base" },
       { id: "avena-sal", displayQuantity: "una pizca", name: "de sal", scalable: false, sectionId: "avena-seccion-base" },
-      { id: "avena-claras", displayQuantity: "las necesarias para cubrir completamente la avena en cada ciclo", name: "de claras de huevo", notes: "Se añaden en varias tandas; la cantidad total depende del bol, la absorción y los ciclos.", scalable: false, sectionId: "avena-seccion-base" },
+      { id: "avena-claras", foods: ["huevo"], displayQuantity: "las necesarias para cubrir completamente la avena en cada ciclo", name: "de claras de huevo", notes: "Se añaden en varias tandas; la cantidad total depende del bol, la absorción y los ciclos.", scalable: false, sectionId: "avena-seccion-base" },
       { id: "avena-leche-inicial", quantity: 1, unit: "cucharadita de postre aprox.", unitPlural: "cucharaditas de postre aprox.", name: "de leche para la primera mezcla", notes: "Debe ser un chorrito pequeño.", sectionId: "avena-seccion-base" },
       { id: "avena-arandanos", displayQuantity: "un pequeño puñado o al gusto", name: "de arándanos congelados", scalable: false, sectionId: "avena-seccion-fruta" },
       { id: "avena-leche-final", displayQuantity: "un chorro", name: "de leche fría", notes: "Enfría ligeramente, aporta humedad e integra el jugo de la fruta.", scalable: false, sectionId: "avena-seccion-acabado" },
-      { id: "avena-top-cacahuetes", displayQuantity: "al gusto", name: "cacahuetes", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
-      { id: "avena-top-avellanas", displayQuantity: "al gusto", name: "avellanas", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
-      { id: "avena-top-almendras", displayQuantity: "al gusto", name: "almendras", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
-      { id: "avena-top-pistachos", displayQuantity: "al gusto", name: "pistachos", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
+      { id: "avena-top-cacahuetes", foods: ["cacahuetes"], displayQuantity: "al gusto", name: "cacahuetes", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
+      { id: "avena-top-avellanas", foods: ["frutos-secos"], displayQuantity: "al gusto", name: "avellanas", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
+      { id: "avena-top-almendras", foods: ["frutos-secos"], displayQuantity: "al gusto", name: "almendras", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
+      { id: "avena-top-pistachos", foods: ["frutos-secos"], displayQuantity: "al gusto", name: "pistachos", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
       { id: "avena-top-frutos-secos", displayQuantity: "al gusto", name: "otros frutos secos", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
       { id: "avena-top-chocolate", displayQuantity: "al gusto", name: "chocolate troceado", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
       { id: "avena-top-pepitas", displayQuantity: "al gusto", name: "pepitas de chocolate", optional: true, scalable: false, groupId: "avena-toppings", sectionId: "avena-seccion-toppings" },
@@ -944,26 +947,26 @@ export const recipes: Recipe[] = [
       { id: "bolitas-salsa-grasa", title: "Para terminar la salsa, escoge aceite o aguacate.", instruction: "No es necesario utilizar las dos opciones simultáneamente.", selection: "one", sectionId: "bolitas-seccion-salsa" },
     ],
     ingredients: [
-      { id: "bolitas-soja", quantity: 1, unit: "cucharada sopera grande", unitPlural: "cucharadas soperas grandes", name: "de soja texturizada triturada o en polvo", sectionId: "bolitas-seccion-principal" },
-      { id: "bolitas-huevo", quantity: 1, unit: "huevo", unitPlural: "huevos", name: "para la mezcla", sectionId: "bolitas-seccion-principal" },
+      { id: "bolitas-soja", foods: ["soja-texturizada"], quantity: 1, unit: "cucharada sopera grande", unitPlural: "cucharadas soperas grandes", name: "de soja texturizada triturada o en polvo", sectionId: "bolitas-seccion-principal" },
+      { id: "bolitas-huevo", foods: ["huevo"], quantity: 1, unit: "huevo", unitPlural: "huevos", name: "para la mezcla", sectionId: "bolitas-seccion-principal" },
       { id: "bolitas-claras", displayQuantity: "un chorrito, solo si queda demasiado espesa", name: "de claras de huevo", optional: true, scalable: false, sectionId: "bolitas-seccion-principal" },
       { id: "bolitas-leche", displayQuantity: "un chorrito muy pequeño, solo si hace falta", name: "de leche", optional: true, scalable: false, sectionId: "bolitas-seccion-principal" },
       { id: "bolitas-curcuma", displayQuantity: "una pequeña cantidad", name: "de cúrcuma", scalable: false, sectionId: "bolitas-seccion-principal" },
       { id: "bolitas-sal", displayQuantity: "al gusto", name: "de sal", scalable: false, sectionId: "bolitas-seccion-principal" },
       { id: "bolitas-oregano", displayQuantity: "una pequeña cantidad", name: "de orégano", notes: "Hierba recomendada.", scalable: false, sectionId: "bolitas-seccion-principal" },
       { id: "bolitas-bicarbonato", displayQuantity: "una pequeña pizca", name: "de bicarbonato de sodio", notes: "Opcional; añadir justo antes de formar las bolitas y no excederse.", optional: true, scalable: false, sectionId: "bolitas-seccion-principal" },
-      { id: "bolitas-brocoli", quantity: 4, unit: "ramilletes", name: "de brócoli", notes: "Puede ser congelado.", groupId: "bolitas-verdura", sectionId: "bolitas-seccion-principal" },
-      { id: "bolitas-espinaca", displayQuantity: "aprox. 4 cubos", name: "de espinaca congelada", scalable: false, groupId: "bolitas-verdura", sectionId: "bolitas-seccion-principal" },
+      { id: "bolitas-brocoli", foods: ["brocoli"], quantity: 4, unit: "ramilletes", name: "de brócoli", notes: "Puede ser congelado.", groupId: "bolitas-verdura", sectionId: "bolitas-seccion-principal" },
+      { id: "bolitas-espinaca", foods: ["espinaca"], displayQuantity: "aprox. 4 cubos", name: "de espinaca congelada", scalable: false, groupId: "bolitas-verdura", sectionId: "bolitas-seccion-principal" },
       { id: "bolitas-otra-verdura", displayQuantity: "una cantidad adecuada", name: "de otra verdura compatible", notes: "Cocinar si hace falta, picar muy fina y controlar la humedad.", scalable: false, groupId: "bolitas-verdura", sectionId: "bolitas-seccion-principal" },
       { id: "bolitas-cilantro", displayQuantity: "una pequeña cantidad", name: "de cilantro", scalable: false, groupId: "bolitas-hierbas", sectionId: "bolitas-seccion-principal" },
       { id: "bolitas-perejil", displayQuantity: "una pequeña cantidad", name: "de perejil", scalable: false, groupId: "bolitas-hierbas", sectionId: "bolitas-seccion-principal" },
-      { id: "bolitas-mazorca", quantity: 2, unit: "trozos", name: "de mazorca congelada cortada en cuartos", notes: "Equivalen aproximadamente a media mazorca; comprobar las instrucciones del fabricante.", optional: true, sectionId: "bolitas-seccion-acompanamiento" },
+      { id: "bolitas-mazorca", foods: ["maiz"], quantity: 2, unit: "trozos", name: "de mazorca congelada cortada en cuartos", notes: "Equivalen aproximadamente a media mazorca; comprobar las instrucciones del fabricante.", optional: true, sectionId: "bolitas-seccion-acompanamiento" },
       { id: "bolitas-salsa-queso", quantity: 2, unit: "cucharaditas de postre", name: "de queso fresco batido", sectionId: "bolitas-seccion-salsa" },
       { id: "bolitas-salsa-leche", displayQuantity: "un chorrito", name: "de leche", scalable: false, sectionId: "bolitas-seccion-salsa" },
       { id: "bolitas-salsa-oregano", displayQuantity: "una pequeña cantidad", name: "de orégano", scalable: false, sectionId: "bolitas-seccion-salsa" },
       { id: "bolitas-salsa-sal", displayQuantity: "al gusto", name: "de sal", scalable: false, sectionId: "bolitas-seccion-salsa" },
-      { id: "bolitas-salsa-aceite", displayQuantity: "un chorrito pequeño", name: "de aceite de oliva virgen extra", scalable: false, groupId: "bolitas-salsa-grasa", sectionId: "bolitas-seccion-salsa" },
-      { id: "bolitas-salsa-aguacate", displayQuantity: "una pequeña cantidad", name: "de aguacate bien triturado", scalable: false, groupId: "bolitas-salsa-grasa", sectionId: "bolitas-seccion-salsa" },
+      { id: "bolitas-salsa-aceite", foods: ["aceite"], displayQuantity: "un chorrito pequeño", name: "de aceite de oliva virgen extra", scalable: false, groupId: "bolitas-salsa-grasa", sectionId: "bolitas-seccion-salsa" },
+      { id: "bolitas-salsa-aguacate", foods: ["aguacate"], displayQuantity: "una pequeña cantidad", name: "de aguacate bien triturado", scalable: false, groupId: "bolitas-salsa-grasa", sectionId: "bolitas-seccion-salsa" },
     ],
     stepSections: [
       { id: "bolitas-pasos-principal", title: "Preparación principal", description: "Prepara la mezcla y forma los bocados." },
@@ -1117,7 +1120,7 @@ export const recipes: Recipe[] = [
       },
     ],
     ingredients: [
-      { id: "noquis-copos", quantity: 20, unit: "g", name: "de copos de patata deshidratados", notes: "Copos para puré; no usar puré de patata ya preparado.", sectionId: "noquis-seccion-masa" },
+      { id: "noquis-copos", foods: ["noquis", "patata"], quantity: 20, unit: "g", name: "de copos de patata deshidratados", notes: "Copos para puré; no usar puré de patata ya preparado.", sectionId: "noquis-seccion-masa" },
       { id: "noquis-agua", quantity: 70, unit: "g", name: "de agua recién hervida", notes: "Pesar directamente en gramos; no hace falta convertirla a mililitros.", sectionId: "noquis-seccion-masa" },
       { id: "noquis-sal", quantity: 1, unit: "g", name: "de sal", notes: "Cantidad interpretada provisionalmente del dictado como 1 g y fácil de editar si se confirma otra.", sectionId: "noquis-seccion-masa" },
       { id: "noquis-curcuma", displayQuantity: "una pizca", name: "de cúrcuma", notes: "Ajustar con prudencia al preparar varias raciones.", scalable: false, sectionId: "noquis-seccion-masa" },
@@ -1281,6 +1284,8 @@ export const recipes: Recipe[] = [
     lastUpdated: "2026-07-19",
   },
 ];
+
+export const recipes: Recipe[] = [...everydayRecipes, ...detailedRecipes, ...ideaRecipes];
 
 export function getRecipeBySlug(slug: string): Recipe | undefined {
   return recipes.find((recipe) => recipe.slug === slug);

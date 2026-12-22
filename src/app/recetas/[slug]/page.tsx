@@ -12,6 +12,7 @@ import { RecipeMeta } from "@/components/recipe-meta";
 import { RecipeSteps } from "@/components/recipe-steps";
 import { ServingAdjuster } from "@/components/serving-adjuster";
 import { PrecisionNotice } from "@/components/precision-notice";
+import { ApproximateNotice } from "@/components/approximate-notice";
 import { VersionBadge } from "@/components/version-badge";
 import { SITE_CONFIG, SITE_URL } from "@/config/site";
 import { getRecipeBySlug, recipes } from "@/data/recipes";
@@ -57,7 +58,7 @@ export default async function RecipePage({ params }: RecipePageProps) {
     url: `${SITE_URL}/recetas/${recipe.slug}`,
     dateModified: recipe.lastUpdated,
     recipeCategory: recipe.mealTypes,
-    recipeYield: recipe.servings ? `${recipe.servings.amount} ${recipe.servings.unit}` : undefined,
+    recipeYield: recipe.servings ? `${recipe.servings.amount} ${recipe.servings.amount === 1 ? (recipe.servings.unitSingular ?? recipe.servings.unit) : recipe.servings.unit}` : undefined,
     prepTime: toIsoDuration(recipe.prepTimeMinutes),
     cookTime: toIsoDuration(recipe.cookTimeMinutes),
     totalTime: toIsoDuration(recipe.totalTimeMinutes),
@@ -87,6 +88,7 @@ export default async function RecipePage({ params }: RecipePageProps) {
           </div>
         </div>
         <PrecisionNotice recipe={recipe} />
+        <ApproximateNotice recipe={recipe} />
         <RecipeMeta {...recipe} />
         <RecipeHighlights {...recipe} />
         <div className="recipe-body-grid">
@@ -95,7 +97,7 @@ export default async function RecipePage({ params }: RecipePageProps) {
             <section className="content-card ingredient-card">
               <h2>Ingredientes</h2>
               {recipe.servings?.scalable ? (
-                <ServingAdjuster ingredients={recipe.ingredients} groups={recipe.ingredientGroups} sections={recipe.ingredientSections} servings={recipe.servings} proportionGuide={recipe.proportionGuide} servingScaleNote={recipe.servingScaleNote} />
+                <ServingAdjuster ingredients={recipe.ingredients} groups={recipe.ingredientGroups} sections={recipe.ingredientSections} servings={recipe.servings} proportionGuide={recipe.proportionGuide} servingScaleNote={recipe.servingScaleNote} approximate={recipe.approximate} />
               ) : (
                 <IngredientList ingredients={recipe.ingredients} groups={recipe.ingredientGroups} sections={recipe.ingredientSections} />
               )}

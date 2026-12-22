@@ -1,0 +1,46 @@
+import { ArrowDown, Dices, RotateCcw } from "lucide-react";
+import { FOOD_GROUPS, FOODS, foodsInGroup, type FoodId } from "@/data/foods";
+
+type FoodPickerProps = {
+  selected: FoodId[];
+  available: ReadonlySet<FoodId>;
+  resultCount: number;
+  onToggle: (food: FoodId) => void;
+  onClear: () => void;
+  onSurprise: () => void;
+};
+
+export function FoodPicker({ selected, available, resultCount, onToggle, onClear, onSurprise }: FoodPickerProps) {
+  return (
+    <section className="food-picker" aria-labelledby="food-picker-title">
+      <header>
+        <h2 id="food-picker-title">¿Qué te apetece hoy?</h2>
+        <p>Marca lo que te apetezca, o lo que tengas en la nevera. No hace falta elegir de todo.</p>
+      </header>
+      {FOOD_GROUPS.map(({ id, label }) => (
+        <div className="food-group" key={id} role="group" aria-labelledby={`food-group-${id}`}>
+          <h3 id={`food-group-${id}`}>{label}</h3>
+          <div className="food-chips">
+            {foodsInGroup(id).map((food) => {
+              const isSelected = selected.includes(food);
+              return (
+                <button key={food} type="button" className="chip" aria-pressed={isSelected} disabled={!isSelected && !available.has(food)} onClick={() => onToggle(food)}>
+                  {FOODS[food].label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      <div className="food-picker-bar">
+        {selected.length > 0 ? (
+          <>
+            <a href="#resultados" className="primary-button">Ver {resultCount} {resultCount === 1 ? "receta" : "recetas"} <ArrowDown aria-hidden="true" size={18} /></a>
+            <button type="button" className="icon-button" onClick={onClear} aria-label="Quitar los ingredientes marcados"><RotateCcw aria-hidden="true" size={18} /></button>
+          </>
+        ) : null}
+        <button type="button" className="secondary-button" onClick={onSurprise} disabled={resultCount === 0}><Dices aria-hidden="true" size={19} /> {selected.length > 0 ? "Decide por mí" : "No sé, decide por mí"}</button>
+      </div>
+    </section>
+  );
+}

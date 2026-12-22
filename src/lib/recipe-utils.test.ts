@@ -70,10 +70,10 @@ describe("filterRecipes", () => {
 
   it("combina categoría, tipo y etiqueta", () => {
     const result = filterRecipes(recipes, "", {
+      ...EMPTY_FILTERS,
       mealTypes: ["desayuno"],
       flavorTypes: ["dulce"],
       tags: ["microondas"],
-      favoritesOnly: false,
     });
     expect(result.map((recipe) => recipe.slug)).toEqual(["bizcocho-microondas", "bol-avena-fruta-frutos-secos"]);
   });

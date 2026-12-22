@@ -1,9 +1,13 @@
+import type { FoodId } from "@/data/foods";
+import { recipeMatchesFoods } from "@/lib/food-filter";
 import type { MealType, Recipe } from "@/types/recipe";
 
 export type RecipeFilters = {
   mealTypes: MealType[];
   flavorTypes: Array<Recipe["flavorType"]>;
   tags: string[];
+  foods: FoodId[];
+  origins: Array<NonNullable<Recipe["origin"]>>;
   favoritesOnly: boolean;
 };
 
@@ -11,6 +15,8 @@ export const EMPTY_FILTERS: RecipeFilters = {
   mealTypes: [],
   flavorTypes: [],
   tags: [],
+  foods: [],
+  origins: [],
   favoritesOnly: false,
 };
 
@@ -89,7 +95,11 @@ export function filterRecipes(
       );
     const matchesFavorite = !filters.favoritesOnly || favoriteIds.has(recipe.id);
 
+    const matchesOrigin = filters.origins.length === 0 || filters.origins.includes(recipe.origin ?? "carlota");
+
     return (
+      recipeMatchesFoods(recipe, filters.foods) &&
+      matchesOrigin &&
       recipeMatchesQuery(recipe, query) &&
       matchesMeals &&
       matchesFlavor &&

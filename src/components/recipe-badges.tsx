@@ -1,4 +1,4 @@
-import { Ruler, Scale, Shapes } from "lucide-react";
+import { Lightbulb, Ruler, Scale, Shapes } from "lucide-react";
 import type { Recipe } from "@/types/recipe";
 
 const kindLabels: Record<NonNullable<Recipe["recipeKind"]>, string> = {
@@ -13,9 +13,10 @@ const kindLabels: Record<NonNullable<Recipe["recipeKind"]>, string> = {
 
 export function RecipeBadges({ recipe, compact = false }: { recipe: Recipe; compact?: boolean }) {
   const badges = [
+    recipe.origin === "idea" ? { label: "Idea por probar", icon: Lightbulb } : null,
     recipe.recipeKind && recipe.recipeKind !== "plato-completo" ? { label: kindLabels[recipe.recipeKind], icon: Shapes } : null,
     recipe.requiresScale ? { label: "Requiere balanza", icon: Ruler } : null,
-    recipe.servings?.scalable ? { label: "Escalable", icon: Scale } : null,
+    recipe.servings?.scalable && !compact ? { label: "Escalable", icon: Scale } : null,
   ].filter((badge): badge is NonNullable<typeof badge> => badge !== null);
 
   if (badges.length === 0) return null;

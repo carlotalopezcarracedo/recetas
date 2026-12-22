@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   shortName: "Recetas de Carlota",
   tagline: "Las versiones definitivas. Hasta que las vuelva a cambiar.",
   description:
-    "Un recetario personal con recetas claras, probadas y siempre en su última versión aprobada.",
+    "Las recetas de siempre y buenas ideas para decidir qué comer hoy según lo que apetece o lo que hay en casa.",
 } as const;
 
 export const SITE_URL =

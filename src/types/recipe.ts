@@ -1,3 +1,5 @@
+import type { FoodId } from "@/data/foods";
+
 export const MEAL_TYPES = [
   "desayuno",
   "comida",
@@ -39,6 +41,8 @@ export type RecipeIngredient = {
   scalable?: boolean;
   groupId?: string;
   sectionId?: string;
+  /** Alimentos del catálogo que aporta; alimentan el filtro «¿Qué te apetece hoy?». */
+  foods?: FoodId[];
 };
 
 export type IngredientGroup = {
@@ -96,6 +100,10 @@ export type Recipe = {
   mealTypes: MealType[];
   flavorType: FlavorType;
   recipeKind?: RecipeKind;
+  /** Sin indicar, la receta es de Carlota. */
+  origin?: "carlota" | "idea";
+  /** Cantidades y tiempos orientativos, todavía sin ajustar en la cocina. */
+  approximate?: boolean;
   requiresScale?: boolean;
   precisionWarning?: string;
   tags: string[];

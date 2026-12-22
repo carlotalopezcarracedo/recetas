@@ -8,7 +8,7 @@ type RecipeHighlightsProps = Pick<
 
 export function RecipeHighlights({ servings, restTimeLabel, refrigerationTimeLabel, recommendedAppliances, ingredients, ingredientGroups, ingredientSections, steps }: RecipeHighlightsProps) {
   const items = [
-    servings?.scalable ? { label: "Receta escalable", value: `Base: ${servings.amount} ${servings.unit}`, icon: Scale } : null,
+    servings?.scalable ? { label: "Receta escalable", value: `Base: ${servings.amount} ${servings.amount === 1 ? (servings.unitSingular ?? servings.unit) : servings.unit}`, icon: Scale } : null,
     restTimeLabel ? { label: "Reposo", value: restTimeLabel, icon: Clock3 } : null,
     refrigerationTimeLabel ? { label: "Refrigeración", value: refrigerationTimeLabel, icon: Snowflake } : null,
     recommendedAppliances?.length ? { label: "Aparato recomendado", value: recommendedAppliances.join(" · "), icon: ChefHat } : null,

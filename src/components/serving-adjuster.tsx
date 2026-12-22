@@ -14,13 +14,14 @@ type ServingAdjusterProps = {
   servings: NonNullable<Recipe["servings"]>;
   proportionGuide?: Recipe["proportionGuide"];
   servingScaleNote?: string;
+  approximate?: boolean;
 };
 
 function getServingLabel(value: number, servings: NonNullable<Recipe["servings"]>): string {
   return value === 1 ? (servings.unitSingular ?? servings.unit) : servings.unit;
 }
 
-export function ServingAdjuster({ ingredients, groups, sections, servings, proportionGuide, servingScaleNote }: ServingAdjusterProps) {
+export function ServingAdjuster({ ingredients, groups, sections, servings, proportionGuide, servingScaleNote, approximate = false }: ServingAdjusterProps) {
   const { selectedServings, scaleFactor, changeServings } = useRecipeExperience();
   const limits = { base: servings.amount, min: servings.min, max: servings.max };
   const min = servings.min ?? 1;
@@ -36,7 +37,7 @@ export function ServingAdjuster({ ingredients, groups, sections, servings, propo
         <span className="serving-icon"><Scale aria-hidden="true" size={20} /></span>
         <div>
           <h3>Ajustar raciones</h3>
-          <p>Receta probada para <strong>{servings.amount} {getServingLabel(servings.amount, servings)}</strong>.</p>
+          <p>{approximate ? "Medidas orientativas para" : "Receta probada para"} <strong>{servings.amount} {getServingLabel(servings.amount, servings)}</strong>.</p>
         </div>
       </div>
       <div className="serving-controls" aria-label="Ajustar número de raciones">
