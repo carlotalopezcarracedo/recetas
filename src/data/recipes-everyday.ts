@@ -92,6 +92,8 @@ export const everydayRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "poke-casero",
+    image: "/images/recipes/poke-casero.webp",
+    imageAlt: "Poke de arroz y quinoa con langostinos, mango, edamame, tomate, puerro y sésamo en un bol",
     name: "Poke casero de arroz y quinoa",
     summary: "Base de arroz blanco y quinoa tricolor, la proteína del día y muchos toppings: edamame, mango, cacahuetes y sésamo.",
     origin, lastUpdated,
@@ -129,6 +131,8 @@ export const everydayRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "sopa-juliana",
+    image: "/images/recipes/sopa-juliana.webp",
+    imageAlt: "Sopa juliana con tiras finas de zanahoria, puerro, apio, col y calabacín en caldo",
     name: "Sopa juliana",
     summary: "Verdura en tiras finas y caldo caliente. Con verdura fresca, con la bolsa ya troceada o con el preparado deshidratado.",
     origin, lastUpdated,
@@ -195,6 +199,8 @@ export const everydayRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "fajitas-maiz-caseras",
+    image: "/images/recipes/fajitas-maiz-caseras.webp",
+    imageAlt: "Dos tortillas de maíz caseras rellenas de proteína picada, pimiento, cebolla y mozzarella fundida",
     name: "Fajitas con tortillas de maíz caseras",
     summary: "Tortillas hechas en casa con harina de maíz precocido, aguacate, proteína con verdura y mozzarella por encima.",
     origin, lastUpdated,
