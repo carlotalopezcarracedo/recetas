@@ -17,6 +17,8 @@ const flakes = "El pescado se separa en lascas y ya no está translúcido.";
 export const ideaRecipes: Recipe[] = [
   buildRecipe({
     slug: "arroz-salteado-huevo-langostinos",
+    image: "/images/recipes/arroz-salteado-huevo-langostinos.webp",
+    imageAlt: "Arroz salteado con langostinos, tiras de huevo, verduras en daditos y sésamo en un bol",
     name: "Arroz salteado con huevo y langostinos",
     summary: "Tipo tres delicias, pero con la verdura de casa y un toque de soja y sésamo.",
     origin, lastUpdated, tags: ["sartén", "con verduras", "aprovechamiento"], keywords: ["tres delicias", "chino", "wok"],
@@ -32,6 +34,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "curry-coco-arroz",
+    image: "/images/recipes/curry-coco-arroz.webp",
+    imageAlt: "Curry amarillo de coco con pollo, verduras y espinaca junto a arroz blanco",
     name: "Curry suave de coco con arroz",
     summary: "Cremoso, de cuchara y muy agradecido con la verdura que esté pidiendo salir de la nevera.",
     origin, lastUpdated, tags: ["sartén", "con verduras", "con salsa"], keywords: ["indio", "tailandés"],
@@ -47,6 +51,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "pastel-patata-relleno",
+    image: "/images/recipes/pastel-patata-relleno.webp",
+    imageAlt: "Pastel de patata gratinado en una fuente, con el relleno de carne y verduras a la vista",
     name: "Pastel de patata con relleno jugoso",
     summary: "Puré arriba, soja o carne con verduras debajo y mozzarella gratinada.",
     origin, lastUpdated, tags: ["horno", "con verduras", "preparar con antelación"], keywords: ["cottage pie", "puré", "gratinado"],
@@ -61,6 +67,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "boniato-relleno",
+    image: "/images/recipes/boniato-relleno.webp",
+    imageAlt: "Dos mitades de boniato asado rellenas de carne, espinaca y tomate, con mozzarella gratinada",
     name: "Boniato relleno y gratinado",
     summary: "Medio boniato asado, relleno de su propia pulpa con proteína, espinaca y queso fundido.",
     origin, lastUpdated, tags: ["horno", "air fryer", "con verduras"], keywords: ["batata"],
@@ -75,6 +83,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "calabacines-rellenos",
+    image: "/images/recipes/calabacines-rellenos.webp",
+    imageAlt: "Dos barquitas de calabacín rellenas de carne y tomate con mozzarella gratinada",
     name: "Calabacines rellenos",
     summary: "Barquitas de calabacín con carne o soja, tomate y mozzarella. Cena completa sin hacer guarnición.",
     origin, lastUpdated, tags: ["horno", "air fryer", "con verduras"],
@@ -89,6 +99,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "lentejas-rapidas-verduras",
+    image: "/images/recipes/lentejas-rapidas-verduras.webp",
+    imageAlt: "Guiso de lentejas con patata, zanahoria, puerro y pimiento",
     name: "Lentejas rápidas con verduras",
     summary: "Con lentejas de bote y un buen sofrito: cuchara en menos de media hora.",
     origin, lastUpdated, tags: ["con verduras", "de cuchara", "un solo recipiente", "vegetariana"], keywords: ["legumbre", "guiso"],
@@ -103,6 +115,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "garbanzos-espinacas-tomate",
+    image: "/images/recipes/garbanzos-espinacas-tomate.webp",
+    imageAlt: "Garbanzos en salsa de tomate con espinacas y un huevo a la plancha encima",
     name: "Garbanzos con espinacas y tomate",
     summary: "Un bote de garbanzos, un par de puñados de espinaca y diez minutos de sartén.",
     origin, lastUpdated, tags: ["sartén", "rápida", "con verduras", "vegetariana"], keywords: ["legumbre", "comino"],
@@ -120,6 +134,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "bol-quinoa-salmon-aguacate",
+    image: "/images/recipes/bol-quinoa-salmon-aguacate.webp",
+    imageAlt: "Bol de quinoa con lascas de salmón, calabacín, zanahoria y láminas de aguacate con sésamo",
     name: "Bol templado de quinoa, salmón y aguacate",
     summary: "Salmón a la plancha desmigado sobre quinoa, con verdura salteada y aguacate.",
     origin, lastUpdated, tags: ["sartén", "con verduras"], keywords: ["bowl", "pescado"],
@@ -135,6 +151,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "sopa-fideos-arroz-oriental",
+    image: "/images/recipes/sopa-fideos-arroz-oriental.webp",
+    imageAlt: "Sopa de fideos de arroz con pollo, cintas de verdura, espinaca y huevo cocido",
     name: "Sopa de fideos de arroz estilo ramen",
     summary: "Caldo con soja y jengibre, fideos, verdura en tiras y huevo cocido.",
     origin, lastUpdated, tags: ["rápida", "con verduras", "de cuchara"], keywords: ["ramen", "pho", "asiático"],
@@ -150,6 +168,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "fideos-arroz-salsa-cacahuete",
+    image: "/images/recipes/fideos-arroz-salsa-cacahuete.webp",
+    imageAlt: "Fideos de arroz en salsa cremosa de cacahuete con cerdo, zanahoria, calabacín y cacahuetes troceados",
     name: "Fideos de arroz con salsa de cacahuete",
     summary: "Como tus fideos de siempre, pero con una salsa cremosa de cacahuete y soja.",
     origin, lastUpdated, tags: ["sartén", "rápida", "con verduras", "con salsa"], keywords: ["pad thai", "satay", "noodles"],
@@ -165,6 +185,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "arepas-rellenas-aguacate",
+    image: "/images/recipes/arepas-rellenas-aguacate.webp",
+    imageAlt: "Dos arepas de maíz tostadas y rellenas de pollo, aguacate, tomate y pimiento",
     name: "Arepas rellenas con aguacate",
     summary: "La misma harina de tus fajitas, pero en versión gordita y rellena.",
     origin, lastUpdated, tags: ["sartén", "con verduras"], keywords: ["reina pepiada", "harina de maíz precocida", "venezolano"],
@@ -183,6 +205,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "quesadillas-maiz",
+    image: "/images/recipes/quesadillas-maiz.webp",
+    imageAlt: "Triángulos de quesadilla de maíz con mozzarella fundida, espinaca y pollo, con aguacate al lado",
     name: "Quesadillas de maíz con espinaca",
     summary: "Tortitas de maíz, mozzarella fundida y espinaca. La cena de los días sin ganas.",
     origin, lastUpdated, tags: ["sartén", "rápida", "con verduras"], keywords: ["mexicano", "tortitas"],
@@ -197,6 +221,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "huevos-tomate-pimiento-patata",
+    image: "/images/recipes/huevos-tomate-pimiento-patata.webp",
+    imageAlt: "Sartén con dos huevos en salsa de tomate con patata, pimiento y queso feta",
     name: "Huevos en salsa de tomate con patata",
     summary: "Estilo shakshuka: huevos cuajados en un sofrito de tomate y pimiento, con patata para que llene.",
     origin, lastUpdated, tags: ["sartén", "con verduras", "un solo recipiente", "vegetariana"], keywords: ["shakshuka", "huevos al plato"],
@@ -210,6 +236,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "albondigas-calabacin-tomate",
+    image: "/images/recipes/albondigas-calabacin-tomate.webp",
+    imageAlt: "Albóndigas con calabacín en salsa de tomate, mezcladas con arroz blanco",
     name: "Albóndigas con calabacín en salsa de tomate",
     summary: "El calabacín rallado las deja muy jugosas. Se mezclan con el arroz y toda la salsa.",
     origin, lastUpdated, tags: ["sartén", "con verduras", "con salsa", "preparar con antelación"], keywords: ["meatballs"],
@@ -225,6 +253,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "bandeja-salmon-boniato-brocoli",
+    image: "/images/recipes/bandeja-salmon-boniato-brocoli.webp",
+    imageAlt: "Fuente con salmón asado, dados de boniato y brócoli tostado con sésamo",
     name: "Bandeja de salmón, boniato y brócoli",
     summary: "Todo al horno en la misma bandeja. Una buena excusa para gastar el brócoli congelado.",
     origin, lastUpdated, tags: ["horno", "air fryer", "con verduras", "un solo recipiente"], keywords: ["pescado", "asado"],
@@ -238,6 +268,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "chili-suave-boniato",
+    image: "/images/recipes/chili-suave-boniato.webp",
+    imageAlt: "Chili de carne con boniato, maíz y tomate, con dados de aguacate por encima",
     name: "Chili suave con boniato",
     summary: "Soja o ternera, pimiento, tomate y maíz, con el dulce del boniato y aguacate por encima.",
     origin, lastUpdated, tags: ["con verduras", "de cuchara", "un solo recipiente", "preparar con antelación"], keywords: ["mexicano", "tex mex"],
@@ -252,6 +284,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "noquis-gratinados-espinaca",
+    image: "/images/recipes/noquis-gratinados-espinaca.webp",
+    imageAlt: "Fuente de ñoquis gratinados con tomate, espinaca, pollo y mozzarella dorada",
     name: "Ñoquis gratinados con tomate y espinaca",
     summary: "Tus ñoquis, pero al horno, con salsa de tomate y mozzarella burbujeante.",
     origin, lastUpdated, tags: ["horno", "con verduras", "con salsa"], keywords: ["gnocchi", "alla sorrentina"],
@@ -266,6 +300,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "bol-arroz-ternera-huevo",
+    image: "/images/recipes/bol-arroz-ternera-huevo.webp",
+    imageAlt: "Bol de arroz con ternera picada, zanahoria, espinaca y un huevo a la plancha con sésamo",
     name: "Bol de arroz con ternera, huevo y espinaca",
     summary: "Estilo coreano fácil: ternera picada con soja, verdura salteada y un huevo encima.",
     origin, lastUpdated, tags: ["sartén", "con verduras"], keywords: ["bibimbap", "bowl", "coreano"],
@@ -280,6 +316,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "ensalada-garbanzos-atun",
+    image: "/images/recipes/ensalada-garbanzos-atun.webp",
+    imageAlt: "Ensalada de garbanzos con atún, tomate, aguacate, pepino y zanahoria",
     name: "Ensalada de garbanzos con atún y aguacate",
     summary: "Sin encender el fuego: abrir, cortar, mezclar y listo.",
     origin, lastUpdated, tags: ["rápida", "sin cocinar", "con verduras"], keywords: ["fría", "verano", "legumbre"],
@@ -292,6 +330,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "merluza-guisada-patata",
+    image: "/images/recipes/merluza-guisada-patata.webp",
+    imageAlt: "Guiso de merluza en lascas con patata, zanahoria y puerro en caldo claro",
     name: "Merluza guisada con patata y puerro",
     summary: "Guiso suave en una sola cazuela, con caldito para la cuchara.",
     origin, lastUpdated, tags: ["con verduras", "de cuchara", "un solo recipiente"], keywords: ["pescado", "guiso"],
@@ -305,6 +345,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "lasana-calabacin",
+    image: "/images/recipes/lasana-calabacin.webp",
+    imageAlt: "Porción de lasaña con láminas de calabacín, carne con tomate, queso cottage y mozzarella gratinada",
     name: "Lasaña de calabacín",
     summary: "Láminas de calabacín en lugar de pasta, con relleno de tomate y queso cottage.",
     origin, lastUpdated, tags: ["horno", "con verduras", "preparar con antelación"], keywords: ["lasagna", "sin pasta"],
@@ -320,6 +362,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "crema-calabacin-puerro",
+    image: "/images/recipes/crema-calabacin-puerro.webp",
+    imageAlt: "Crema verde de calabacín y puerro con queso cottage y un hilo de aceite",
     name: "Crema de calabacín y puerro",
     summary: "Con patata para que quede cremosa y cottage o huevo para que cuente como cena.",
     origin, lastUpdated, tags: ["con verduras", "de cuchara", "vegetariana", "preparar con antelación"], keywords: ["puré", "vichyssoise"],
@@ -335,6 +379,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "revuelto-langostinos-espinaca",
+    image: "/images/recipes/revuelto-langostinos-espinaca.webp",
+    imageAlt: "Huevos revueltos con langostinos, puerro y espinaca en un plato",
     name: "Revuelto de langostinos, puerro y espinaca",
     summary: "Diez minutos con lo que suele haber en la nevera y los langostinos ya cocidos.",
     origin, lastUpdated, tags: ["sartén", "rápida", "con verduras"], keywords: ["gambas", "huevos revueltos"], mealTypes: ["cena"],
@@ -348,6 +394,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "tortilla-calabacin-puerro",
+    image: "/images/recipes/tortilla-calabacin-puerro.webp",
+    imageAlt: "Tortilla de calabacín, puerro y patata con una porción cortada",
     name: "Tortilla de calabacín, puerro y patata",
     summary: "Una vuelta a la tortilla de siempre, ahora que el brócoli ya no apetece tanto.",
     origin, lastUpdated, tags: ["sartén", "air fryer", "con verduras", "vegetariana"], keywords: ["huevos"],
@@ -361,6 +409,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "quinoa-salteada-pollo-verduras",
+    image: "/images/recipes/quinoa-salteada-pollo-verduras.webp",
+    imageAlt: "Quinoa salteada con pollo, verduras en daditos y almendras tostadas",
     name: "Quinoa salteada con pollo y verduras",
     summary: "Todo pequeñito y mezclado en la sartén, con el punto crujiente de los frutos secos.",
     origin, lastUpdated, tags: ["sartén", "con verduras", "preparar con antelación"], keywords: ["tupper"],
@@ -375,6 +425,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "patata-rellena-atun",
+    image: "/images/recipes/patata-rellena-atun.webp",
+    imageAlt: "Patata asada rellena de atún, queso cottage, tomate, maíz y aguacate",
     name: "Patata rellena de atún y cottage",
     summary: "Patata al microondas, un relleno fresco sin cocinar y a cenar.",
     origin, lastUpdated, tags: ["microondas", "rápida", "con verduras"], keywords: ["patata asada", "jacket potato"],
@@ -388,6 +440,8 @@ export const ideaRecipes: Recipe[] = [
   }),
   buildRecipe({
     slug: "salteado-col-cerdo-fideos",
+    image: "/images/recipes/salteado-col-cerdo-fideos.webp",
+    imageAlt: "Fideos de arroz salteados con cerdo, col, zanahoria y sésamo",
     name: "Salteado de col y cerdo con fideos",
     summary: "La col queda dulce y tostada. También vale la bolsa de verdura ya cortada para sopa.",
     origin, lastUpdated, tags: ["sartén", "rápida", "con verduras"], keywords: ["repollo", "yakisoba", "wok"],
