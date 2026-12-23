@@ -9,6 +9,11 @@ const flavorType = "dulce";
 
 const cinnamon = t("un poco", "de canela de Ceilán");
 const freshCheese = u(3, "cucharada", "cucharadas", "de queso fresco batido", ["queso-fresco"]);
+// El método de su bizcocho de siempre: tapado, sin la potencia máxima y sin interrumpir.
+const microwaveStep = {
+  title: "Al microondas", text: "Limpia los bordes, tapa el bol con un plato y cocina 4 minutos a la penúltima potencia, sin abrir ni parar.",
+  minutes: 4, done: "Al pinchar en el centro, el palillo sale limpio.", warning: "El plato y el bol queman. En otro microondas, haz antes una prueba.",
+};
 const pistachios = t("unos pocos", "pistachos troceados", ["frutos-secos"]);
 
 export const sweetIdeas: Recipe[] = [
@@ -19,15 +24,36 @@ export const sweetIdeas: Recipe[] = [
     image: "/images/recipes/bizcocho-zanahoria-microondas.webp",
     imageAlt: "Bizcocho de zanahoria en un bol, con queso fresco batido, canela y pistachos",
     origin, lastUpdated, flavorType, mealTypes: ["desayuno", "merienda", "postre"], tags: ["microondas", "rápida"], keywords: ["carrot cake", "mug cake"],
-    minutes: { prep: 7, cook: 4 }, tools: ["Bol de paredes rectas apto para microondas", "Varilla", "Rallador fino"],
+    minutes: { prep: 7, cook: 4 }, tools: ["Bol de paredes rectas apto para microondas", "Plato que tape el bol", "Varilla", "Rallador fino"],
     ingredients: [u(1, "huevo", "huevos", "", ["huevo"]), g(30, "de harina de avena", ["avena"]), g(40, "de zanahoria rallada muy fina", ["zanahoria"]), t("1 cucharadita", "de proteína en polvo sin sabor", undefined, { optional: true, notes: "Mejora la estructura." }), t("una pizca", "de bicarbonato"), t("un chorrito", "de esencia de vainilla"), cinnamon, t("al gusto", "de lo que uses para endulzar", undefined, { optional: true }), u(2, "cucharada", "cucharadas", "de queso fresco batido para cubrir", ["queso-fresco"]), pistachios],
     steps: [
       { title: "Bate", text: "Huevo, vainilla y canela con energía, hasta que espume." },
       { title: "Mezcla lo seco", text: "Añade la harina, la proteína y la zanahoria. El bicarbonato, justo al final." },
-      { title: "Al microondas", text: "Empieza por 3 minutos y continúa de 30 en 30 segundos.", minutes: 3, done: "Al pinchar en el centro, el palillo sale limpio." },
+      microwaveStep,
       { title: "Cubre", text: "Deja que se temple y pon el queso fresco batido y los pistachos." },
     ],
-    notes: ["La zanahoria aporta agua: puede necesitar un poco más de tiempo que tu bizcocho habitual."],
+    notes: ["La zanahoria aporta agua: si tras los 4 minutos el centro sigue húmedo, la próxima vez pon un poco menos."],
+  }),
+  buildRecipe({
+    slug: "bizcocho-chai-microondas",
+    name: "Bizcocho de chai al microondas",
+    summary: "Tu bizcocho de siempre con el sabor de tu té de las mañanas, plátano y crema de cacahuete.",
+    origin, lastUpdated: "2026-12-23", flavorType, mealTypes: ["desayuno", "merienda", "postre"], tags: ["microondas", "rápida", "con fruta"], keywords: ["té", "especiado", "mug cake"],
+    minutes: { prep: 6, cook: 4 }, difficulty: "muy-facil", tools: ["Bol de paredes rectas apto para microondas", "Plato que tape el bol", "Varilla"],
+    ingredients: [
+      u(1, "huevo", "huevos", "", ["huevo"]), t("un chorro", "de esencia de vainilla"), t("una pizca", "de sal"),
+      t("1 cucharadita pequeña", "de proteína en polvo sin sabor"), u(3, "cucharadita pequeña", "cucharaditas pequeñas", "de harina de avena", ["avena"]), t("1/4 de cucharadita", "de bicarbonato"),
+      t("1/2 cucharadita", "de té chai de bolsita, sin usar", undefined, { notes: "Molido muy fino, para que no queden trocitos." }),
+      t("1/2 cucharadita", "de canela de Ceilán"), t("una pizca", "de jengibre molido"), t("una puntita", "de nuez moscada"),
+      u(0.5, "plátano", "plátanos", "en rodajas, para servir", ["platano"]), t("una cucharadita", "de crema de cacahuete, para servir", ["cacahuetes"], { optional: true }),
+    ],
+    steps: [
+      { title: "Bate", text: "Huevo, vainilla, sal y proteína, con mucha energía, hasta que quede homogéneo." },
+      { title: "Añade lo seco", text: "Incorpora la avena, el té molido, las especias y el bicarbonato. Mezcla hasta que no haya grumos." },
+      microwaveStep,
+      { title: "Sirve", text: "Pon por encima el plátano, un poco más de canela y la crema de cacahuete en hilo." },
+    ],
+    notes: ["El té va en seco: con tan poca harina, un chorro de infusión puede dejar la masa húmeda.", "¿Más sabor? Moja el bizcocho ya hecho con una cucharada de chai bien cargado."],
   }),
   buildRecipe({
     slug: "tortitas-platano-avena",

@@ -75,7 +75,7 @@ describe("filterRecipes", () => {
       flavorTypes: ["dulce"],
       tags: ["microondas"],
     });
-    expect(result.map((recipe) => recipe.slug)).toEqual(["bizcocho-microondas", "bol-avena-fruta-frutos-secos", "bizcocho-zanahoria-microondas", "manzana-canela-microondas"]);
+    expect(result.map((recipe) => recipe.slug)).toEqual(["bizcocho-microondas", "bol-avena-fruta-frutos-secos", "bizcocho-zanahoria-microondas", "bizcocho-chai-microondas", "manzana-canela-microondas"]);
   });
 
   it("filtra favoritas usando el conjunto proporcionado", () => {
