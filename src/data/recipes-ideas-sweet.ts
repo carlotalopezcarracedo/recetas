@@ -38,6 +38,8 @@ export const sweetIdeas: Recipe[] = [
     slug: "bizcocho-chai-microondas",
     name: "Bizcocho de chai al microondas",
     summary: "Tu bizcocho de siempre con el sabor de tu té de las mañanas, plátano y crema de cacahuete.",
+    image: "/images/recipes/bizcocho-chai-microondas.webp",
+    imageAlt: "Bizcocho de chai en un bol blanco, con rodajas de plátano, canela y crema de cacahuete",
     origin, lastUpdated: "2026-12-23", flavorType, mealTypes: ["desayuno", "merienda", "postre"], tags: ["microondas", "rápida", "con fruta"], keywords: ["té", "especiado", "mug cake"],
     minutes: { prep: 6, cook: 4 }, difficulty: "muy-facil", tools: ["Bol de paredes rectas apto para microondas", "Plato que tape el bol", "Varilla"],
     ingredients: [
