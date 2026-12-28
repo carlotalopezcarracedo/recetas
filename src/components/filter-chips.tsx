@@ -13,7 +13,7 @@ type FilterChipsProps = {
 };
 
 const origins = [{ id: "carlota", label: "Mis recetas" }, { id: "idea", label: "Ideas por probar" }] as const;
-const primaryTagFilters = ["rápida", "sartén", "horno", "air fryer", "microondas", "de cuchara"];
+const primaryTagFilters = ["rápida", "sartén", "horno", "air fryer", "microondas", "mini muffins", "mini tortitas", "de cuchara"];
 const extraTagFilters = ["un solo recipiente", "preparar con antelación", "preparación base", "escalable", "requiere balanza", "alta en proteína", "con fruta", "con verduras", "con salsa", "por ciclos", "con acompañamiento", "vegetariana"];
 
 function titleCase(value: string): string {
