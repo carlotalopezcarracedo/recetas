@@ -1,4 +1,4 @@
-import { ArrowDown, Dices, House, RotateCcw } from "lucide-react";
+import { ArrowDown, Dices, House, RotateCcw, Timer } from "lucide-react";
 import { FOOD_GROUPS, FOODS, foodsInGroup, type FoodId } from "@/data/foods";
 
 type FoodPickerProps = {
@@ -7,18 +7,21 @@ type FoodPickerProps = {
   resultCount: number;
   atHome: boolean;
   onAtHomeToggle: () => void;
+  quick: boolean;
+  onQuickToggle: () => void;
   onToggle: (food: FoodId) => void;
   onClear: () => void;
   onSurprise: () => void;
 };
 
-export function FoodPicker({ selected, available, resultCount, atHome, onAtHomeToggle, onToggle, onClear, onSurprise }: FoodPickerProps) {
+export function FoodPicker({ selected, available, resultCount, atHome, onAtHomeToggle, quick, onQuickToggle, onToggle, onClear, onSurprise }: FoodPickerProps) {
   return (
     <section className="food-picker" aria-labelledby="food-picker-title">
       <header>
         <h2 id="food-picker-title">¿Qué te apetece hoy?</h2>
         <p>Marca lo que te apetezca, o lo que tengas en la nevera. No hace falta elegir de todo.</p>
         <button type="button" className="chip home-chip" aria-pressed={atHome} onClick={onAtHomeToggle}><House aria-hidden="true" size={17} /> Solo con lo que suele haber en casa</button>
+        <button type="button" className="chip home-chip" aria-pressed={quick} onClick={onQuickToggle}><Timer aria-hidden="true" size={17} /> Listo en 15 minutos</button>
       </header>
       {FOOD_GROUPS.map(({ id, label }) => (
         <div className="food-group" key={id} role="group" aria-labelledby={`food-group-${id}`}>

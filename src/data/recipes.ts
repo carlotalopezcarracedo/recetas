@@ -4,6 +4,7 @@ import { breakfastIdeas } from "@/data/recipes-ideas-breakfast";
 import { ideaRecipes } from "@/data/recipes-ideas";
 import { pantryIdeas } from "@/data/recipes-ideas-pantry";
 import { sweetIdeas } from "@/data/recipes-ideas-sweet";
+import { varietyIdeas } from "@/data/recipes-ideas-variety";
 import type { Recipe } from "@/types/recipe";
 import { validateRecipes } from "@/lib/validate-recipes";
 
@@ -1290,7 +1291,7 @@ const detailedRecipes: Recipe[] = [
   },
 ];
 
-export const recipes: Recipe[] = [...everydayRecipes, ...detailedRecipes, ...pantryIdeas, ...breakfastIdeas, ...sweetIdeas, ...ideaRecipes, ...basicRecipes];
+export const recipes: Recipe[] = [...everydayRecipes, ...detailedRecipes, ...pantryIdeas, ...varietyIdeas, ...breakfastIdeas, ...sweetIdeas, ...ideaRecipes, ...basicRecipes];
 
 export function getRecipeBySlug(slug: string): Recipe | undefined {
   return recipes.find((recipe) => recipe.slug === slug);

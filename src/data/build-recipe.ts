@@ -18,7 +18,8 @@ export type QuickRecipeInput = {
   origin: NonNullable<Recipe["origin"]>;
   tags: string[];
   keywords?: string[];
-  minutes: { prep: number; cook: number };
+  /** `wait`: reposo o enfriado sin hacer nada; también suma en el total. */
+  minutes: { prep: number; cook: number; wait?: number };
   difficulty?: Recipe["difficulty"];
   mealTypes?: MealType[];
   flavorType?: Recipe["flavorType"];
@@ -70,7 +71,8 @@ export function buildRecipe(input: QuickRecipeInput): Recipe {
     keywords: input.keywords,
     prepTimeMinutes: minutes.prep,
     cookTimeMinutes: minutes.cook,
-    totalTimeMinutes: minutes.prep + minutes.cook,
+    waitTimeMinutes: minutes.wait,
+    totalTimeMinutes: minutes.prep + minutes.cook + (minutes.wait ?? 0),
     difficulty: input.difficulty ?? "facil",
     servings: input.servings ?? { amount: 1, unit: "raciones", unitSingular: "ración", scalable: true, min: 1, max: 6 },
     tools: input.tools,

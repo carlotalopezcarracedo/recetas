@@ -299,7 +299,7 @@ export const breakfastIdeas: Recipe[] = [
     name: "Bolitas de cacao y cacahuete",
     summary: "Para tener en la nevera y coger una o dos con el té.",
     origin, lastUpdated, flavorType, mealTypes: ["merienda", "postre"], servings: batch, tags: ["sin cocinar", "rápida", "preparar con antelación"], keywords: ["energy balls", "trufas"],
-    minutes: { prep: 12, cook: 3 }, difficulty: "muy-facil", tools: ["Sartén", "Bol"],
+    minutes: { prep: 12, cook: 3, wait: 30 }, difficulty: "muy-facil", tools: ["Sartén", "Bol"],
     ingredients: [oats(50), u(2, "cucharada", "cucharadas", "de crema de cacahuete", ["cacahuetes"]), u(0.5, "plátano maduro", "plátanos maduros", "", ["platano"]), u(1, "cucharada", "cucharadas", "de cacao puro desgrasado", ["chocolate"]), u(1, "cucharadita", "cucharaditas", "de semillas de chía", ["chia"]), t("unos pocos", "pistachos muy picados, para rebozar", ["frutos-secos"])],
     steps: [
       { title: "Tuesta la harina", text: "En una sartén seca, sin dejar de remover. Le quita el sabor a crudo.", minutes: 3, done: "Huele a galleta." },

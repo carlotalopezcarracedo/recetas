@@ -114,6 +114,8 @@ export type Recipe = {
   prepTimeLabel?: string;
   cookTimeMinutes?: number;
   cookTimeLabel?: string;
+  /** Reposo, frío o congelado. Está incluido en el total. */
+  waitTimeMinutes?: number;
   totalTimeMinutes?: number;
   totalTimeLabel?: string;
   difficulty: Difficulty;

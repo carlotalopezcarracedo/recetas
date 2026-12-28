@@ -10,6 +10,7 @@ import { useFavorites } from "@/hooks/use-favorites";
 import type { FoodId } from "@/data/foods";
 import { getAvailableFoods, isHomeRecipe, pickCombination, requiresPausedFood, splitByFoodMatch } from "@/lib/food-filter";
 import { EMPTY_FILTERS, filterRecipes, type RecipeFilters } from "@/lib/recipe-utils";
+import { pickFresh, readSuggestionHistory, rememberSuggestion } from "@/lib/suggestion-history";
 import type { MealType, Recipe } from "@/types/recipe";
 
 type RecipeExplorerProps = { recipes: Recipe[]; favoritesOnly?: boolean };
@@ -52,7 +53,7 @@ export function RecipeExplorer({ recipes, favoritesOnly = false }: RecipeExplore
     () => getAvailableFoods(filterRecipes(recipes, query, { ...filters, foods: [] }, favoriteSet), filters.foods),
     [recipes, query, filters, favoriteSet],
   );
-  const hasFilters = query.length > 0 || filters.atHome || filters.mealTypes.length + filters.flavorTypes.length + filters.tags.length + filters.origins.length + filters.foods.length > 0;
+  const hasFilters = query.length > 0 || filters.atHome || filters.quick || filters.mealTypes.length + filters.flavorTypes.length + filters.tags.length + filters.origins.length + filters.foods.length > 0;
 
   function update(next: Partial<ExplorerState>) {
     setSuggestion(null);
@@ -74,9 +75,10 @@ export function RecipeExplorer({ recipes, favoritesOnly = false }: RecipeExplore
     }
     const onlyHomeFilter = query.length + filters.foods.length + filters.mealTypes.length + filters.flavorTypes.length + filters.tags.length + filters.origins.length === 0;
     if (onlyHomeFilter && !favoritesOnly) candidates = candidates.filter((recipe) => recipe.flavorType === "salado" && recipe.mealTypes.some((meal) => meal === "comida" || meal === "cena") && isHomeRecipe(recipe));
-    if (candidates.length > 1) candidates = candidates.filter((recipe) => recipe.id !== suggestion?.recipe.id);
-    const recipe = candidates[Math.floor(Math.random() * candidates.length)];
-    if (recipe) setSuggestion({ recipe, foods: pickCombination(recipe, filters.foods, filters.mealTypes.length === 1 ? PREFERRED_PROTEIN[filters.mealTypes[0]] : []) });
+    const recipe = pickFresh(candidates, readSuggestionHistory());
+    if (!recipe) return;
+    rememberSuggestion(recipe.id);
+    setSuggestion({ recipe, foods: pickCombination(recipe, filters.foods, filters.mealTypes.length === 1 ? PREFERRED_PROTEIN[filters.mealTypes[0]] : []) });
   }
 
   const resultsTitle = favoritesOnly ? "Tus favoritas" : filters.foods.length > 1 && full.length > 0 ? "Con todo lo que has marcado" : "Recetas";
@@ -90,6 +92,8 @@ export function RecipeExplorer({ recipes, favoritesOnly = false }: RecipeExplore
           resultCount={filteredRecipes.length}
           atHome={filters.atHome}
           onAtHomeToggle={() => updateFilters({ atHome: !filters.atHome })}
+          quick={filters.quick}
+          onQuickToggle={() => updateFilters({ quick: !filters.quick })}
           onToggle={(food) => updateFilters({ foods: toggleValue(filters.foods, food) })}
           onClear={() => updateFilters({ foods: [] })}
           onSurprise={surprise}

@@ -9,6 +9,7 @@ export type RecipeFilters = {
   foods: FoodId[];
   origins: Array<NonNullable<Recipe["origin"]>>;
   atHome: boolean;
+  quick: boolean;
   favoritesOnly: boolean;
 };
 
@@ -19,8 +20,12 @@ export const EMPTY_FILTERS: RecipeFilters = {
   foods: [],
   origins: [],
   atHome: false,
+  quick: false,
   favoritesOnly: false,
 };
+
+/** Listas de verdad en este tiempo, reposos incluidos. */
+export const QUICK_MINUTES = 15;
 
 export function normalizeText(value: string): string {
   return value
@@ -103,6 +108,7 @@ export function filterRecipes(
       recipeMatchesFoods(recipe, filters.foods) &&
       matchesOrigin &&
       (!filters.atHome || isHomeRecipe(recipe)) &&
+      (!filters.quick || (recipe.totalTimeMinutes ?? Infinity) <= QUICK_MINUTES) &&
       recipeMatchesQuery(recipe, query) &&
       matchesMeals &&
       matchesFlavor &&
@@ -122,7 +128,10 @@ export function formatDifficulty(difficulty: Recipe["difficulty"]): string {
 }
 
 export function formatMinutes(minutes?: number): string {
-  return minutes === undefined ? "—" : `${minutes} min`;
+  if (minutes === undefined) return "—";
+  if (minutes < 60) return `${minutes} min`;
+  const rest = minutes % 60;
+  return `${Math.floor(minutes / 60)} h${rest ? ` ${rest} min` : ""}`;
 }
 
 export function toIsoDuration(minutes?: number): string | undefined {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { recipes } from "@/data/recipes";
-import { EMPTY_FILTERS, filterRecipes, normalizeText } from "@/lib/recipe-utils";
+import { EMPTY_FILTERS, filterRecipes, formatMinutes, normalizeText } from "@/lib/recipe-utils";
 
 describe("normalizeText", () => {
   it("ignora tildes, mayúsculas y signos", () => {
@@ -75,7 +75,9 @@ describe("filterRecipes", () => {
       flavorTypes: ["dulce"],
       tags: ["microondas"],
     });
-    expect(result.map((recipe) => recipe.slug)).toEqual(["bizcocho-microondas", "bol-avena-fruta-frutos-secos", "bizcocho-zanahoria-microondas", "bizcocho-chai-microondas", "manzana-canela-microondas"]);
+    expect(result.map((recipe) => recipe.slug)).toEqual(expect.arrayContaining(["bizcocho-microondas", "banana-bread-microondas", "manzana-canela-microondas"]));
+    expect(result.every((recipe) => recipe.mealTypes.includes("desayuno") && recipe.flavorType === "dulce" && recipe.tags.includes("microondas"))).toBe(true);
+    expect(result.map((recipe) => recipe.slug)).not.toContain("pan-expres-microondas");
   });
 
   it("filtra favoritas usando el conjunto proporcionado", () => {
@@ -86,5 +88,15 @@ describe("filterRecipes", () => {
       new Set(["recipe-crepes-caseras"]),
     );
     expect(result.map((recipe) => recipe.slug)).toEqual(["crepes-caseras"]);
+  });
+
+  it("«Listo en 15 minutos» cuenta también los reposos", () => {
+    const slugs = filterRecipes(recipes, "", { ...EMPTY_FILTERS, quick: true }).map((recipe) => recipe.slug);
+    expect(slugs).toEqual(expect.arrayContaining(["banana-bread-microondas", "tostada-pate-edamame"]));
+    for (const slow of ["banana-bread-horno", "pudin-chia-cacao", "helado-platano-cacahuete"]) expect(slugs).not.toContain(slow);
+  });
+
+  it("escribe las horas de forma legible", () => {
+    expect([45, 60, 87].map(formatMinutes)).toEqual(["45 min", "1 h", "1 h 27 min"]);
   });
 });

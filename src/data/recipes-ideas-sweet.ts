@@ -112,7 +112,7 @@ export const sweetIdeas: Recipe[] = [
     image: "/images/recipes/pudin-chia-cacao.webp",
     imageAlt: "Pudin de chía y cacao en un tarro de cristal, cubierto de arándanos",
     origin, lastUpdated, flavorType, mealTypes: ["desayuno", "merienda", "postre"], tags: ["sin cocinar", "con fruta", "preparar con antelación"], keywords: ["chia pudding"],
-    minutes: { prep: 5, cook: 0 }, difficulty: "muy-facil", tools: ["Tarro con tapa"],
+    minutes: { prep: 5, cook: 0, wait: 180 }, difficulty: "muy-facil", tools: ["Tarro con tapa"],
     ingredients: [u(2, "cucharada", "cucharadas", "de semillas de chía", ["chia"]), ml(160, "de leche"), u(1, "cucharadita", "cucharaditas", "de cacao puro desgrasado", ["chocolate"]), t("un chorrito", "de esencia de vainilla")],
     choices: [{ title: "Escoge la fruta", instruction: "Una; el plátano endulza más.", pick: "one", options: [t("un puñado", "de arándanos", ["arandanos"]), u(0.5, "plátano", "plátanos", "", ["platano"]), t("un puñado", "de mango", ["mango"]), t("un puñado", "de fresas", ["fresas"])] }],
     steps: [
@@ -145,7 +145,7 @@ export const sweetIdeas: Recipe[] = [
     image: "/images/recipes/helado-platano-cacahuete.webp",
     imageAlt: "Dos bolas de helado de plátano con chocolate negro picado",
     origin, lastUpdated, flavorType, mealTypes: ["merienda", "postre"], tags: ["rápida", "sin cocinar", "con fruta"], keywords: ["nice cream", "verano"],
-    minutes: { prep: 8, cook: 0 }, difficulty: "muy-facil", tools: ["Batidora potente o picadora"],
+    minutes: { prep: 8, cook: 0, wait: 480 }, difficulty: "muy-facil", tools: ["Batidora potente o picadora"],
     ingredients: [u(1, "plátano maduro", "plátanos maduros", "en rodajas y congelado", ["platano"], { notes: "Congélalo la noche anterior." }), u(1, "cucharada", "cucharadas", "de cacahuete en polvo", ["cacahuetes"]), u(1, "cucharada", "cucharadas", "de queso fresco batido", ["queso-fresco"]), t("una cucharadita", "de cacao puro", ["chocolate"], { optional: true }), t("una onza", "de chocolate 100 % picado", ["chocolate"], { optional: true })],
     steps: [
       { title: "Templa", text: "Saca el plátano del congelador unos minutos antes.", minutes: 3 },
