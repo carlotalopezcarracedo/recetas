@@ -63,7 +63,7 @@ No hay que modificar rutas ni componentes: `/recetas/[slug]`, el buscador y el s
 
 - `src/data/recipes-everyday.ts`: los platos que Carlota hace de verdad (`origin: "carlota"`).
 - `src/data/recipes-basics.ts`: lo que deja preparado (caldo en cubitos, carne desmenuzada, topping).
-- `src/data/recipes-ideas.ts`, `recipes-ideas-pantry.ts`, `recipes-ideas-breakfast.ts`, `recipes-ideas-variety.ts` y `recipes-ideas-sweet.ts`: ideas por probar (`origin: "idea"`), marcadas así en la web.
+- `src/data/recipes-ideas.ts`, `recipes-ideas-pantry.ts`, `recipes-ideas-breakfast.ts`, `recipes-ideas-variety.ts`, `recipes-ideas-whites.ts` (claras) y `recipes-ideas-sweet.ts`: ideas por probar (`origin: "idea"`), marcadas así en la web.
 
 Ambas usan `buildRecipe`, de `src/data/build-recipe.ts`, que genera los IDs y ofrece opciones ya preparadas con `chooseProtein("pollo", "soja")` y `chooseVegetables("puerro", "calabacin")`. Todas se marcan como `approximate`: la ficha avisa de que cantidades y tiempos son orientativos.
 

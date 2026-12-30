@@ -2,7 +2,6 @@ import { buildRecipe, g, ml, t, u } from "@/data/build-recipe";
 import type { Recipe } from "@/types/recipe";
 
 // Desayunos, meriendas y postres con la fruta y la despensa de Carlota.
-// Las claras de bote se quedan fuera a propósito: las tiene aborrecidas.
 const lastUpdated = "2026-12-22";
 const origin = "idea";
 const flavorType = "dulce";

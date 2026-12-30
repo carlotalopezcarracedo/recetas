@@ -2,8 +2,7 @@ import { buildRecipe, g, ml, oil, t, u } from "@/data/build-recipe";
 import type { MealType, Recipe } from "@/types/recipe";
 
 // Desayunos y meriendas para los aparatos de Carlota: máquina de mini muffins, plancha de
-// mini tortitas y air fryer de 8 litros. Todo con harina de avena, que es la que hay en casa,
-// y sin claras de bote.
+// mini tortitas y air fryer de 8 litros. Todo con harina de avena, que es la que hay en casa.
 const lastUpdated = "2026-12-28";
 const origin = "idea";
 const flavorType = "dulce";

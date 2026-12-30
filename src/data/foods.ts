@@ -17,6 +17,7 @@ export const FOODS = {
   ternera: { label: "Ternera", group: "proteina" },
   langostinos: { label: "Langostinos", group: "proteina" },
   huevo: { label: "Huevo", group: "proteina" },
+  claras: { label: "Claras", group: "proteina" },
   atun: { label: "Atún", group: "proteina" },
   salmon: { label: "Salmón", group: "proteina" },
   merluza: { label: "Merluza", group: "proteina" },

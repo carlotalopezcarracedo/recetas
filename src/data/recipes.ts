@@ -4,6 +4,7 @@ import { breakfastIdeas } from "@/data/recipes-ideas-breakfast";
 import { ideaRecipes } from "@/data/recipes-ideas";
 import { pantryIdeas } from "@/data/recipes-ideas-pantry";
 import { sweetIdeas } from "@/data/recipes-ideas-sweet";
+import { eggWhiteIdeas } from "@/data/recipes-ideas-whites";
 import { varietyIdeas } from "@/data/recipes-ideas-variety";
 import type { Recipe } from "@/types/recipe";
 import { validateRecipes } from "@/lib/validate-recipes";
@@ -165,7 +166,7 @@ const detailedRecipes: Recipe[] = [
       "Plato para las crepes terminadas",
     ],
     ingredients: [
-      { id: "crepes-claras", foods: ["huevo"], displayQuantity: "aprox. 3 dedos de altura", name: "claras de huevo", notes: "Medidos desde la base del shaker o vaso" },
+      { id: "crepes-claras", foods: ["claras"], displayQuantity: "aprox. 3 dedos de altura", name: "claras de huevo", notes: "Medidos desde la base del shaker o vaso" },
       { id: "crepes-leche", displayQuantity: "1 chorrito pequeño", name: "leche", notes: "Aproximadamente una cucharada sopera generosa" },
       { id: "crepes-sal", displayQuantity: "1 pizca", name: "sal", notes: "Cantidad aproximada" },
       { id: "crepes-vainilla", displayQuantity: "1 chorrito pequeño", name: "esencia de vainilla", notes: "Cantidad aproximada" },
@@ -771,7 +772,7 @@ const detailedRecipes: Recipe[] = [
       { id: "avena-copos-gruesos", foods: ["avena"], quantity: 3, unit: "cucharaditas de postre", name: "de copos de avena gruesos", notes: "En la cocina de referencia son los del recipiente circular de cristal.", sectionId: "avena-seccion-base" },
       { id: "avena-vainilla", displayQuantity: "un chorrito", name: "de esencia de vainilla", scalable: false, sectionId: "avena-seccion-base" },
       { id: "avena-sal", displayQuantity: "una pizca", name: "de sal", scalable: false, sectionId: "avena-seccion-base" },
-      { id: "avena-claras", foods: ["huevo"], displayQuantity: "las necesarias para cubrir completamente la avena en cada ciclo", name: "de claras de huevo", notes: "Se añaden en varias tandas; la cantidad total depende del bol, la absorción y los ciclos.", scalable: false, sectionId: "avena-seccion-base" },
+      { id: "avena-claras", foods: ["claras"], displayQuantity: "las necesarias para cubrir completamente la avena en cada ciclo", name: "de claras de huevo", notes: "Se añaden en varias tandas; la cantidad total depende del bol, la absorción y los ciclos.", scalable: false, sectionId: "avena-seccion-base" },
       { id: "avena-leche-inicial", quantity: 1, unit: "cucharadita de postre aprox.", unitPlural: "cucharaditas de postre aprox.", name: "de leche para la primera mezcla", notes: "Debe ser un chorrito pequeño.", sectionId: "avena-seccion-base" },
       { id: "avena-arandanos", foods: ["arandanos"], displayQuantity: "un pequeño puñado o al gusto", name: "de arándanos congelados", scalable: false, sectionId: "avena-seccion-fruta" },
       { id: "avena-leche-final", displayQuantity: "un chorro", name: "de leche fría", notes: "Enfría ligeramente, aporta humedad e integra el jugo de la fruta.", scalable: false, sectionId: "avena-seccion-acabado" },
@@ -1291,7 +1292,7 @@ const detailedRecipes: Recipe[] = [
   },
 ];
 
-export const recipes: Recipe[] = [...everydayRecipes, ...detailedRecipes, ...pantryIdeas, ...varietyIdeas, ...breakfastIdeas, ...sweetIdeas, ...ideaRecipes, ...basicRecipes];
+export const recipes: Recipe[] = [...everydayRecipes, ...detailedRecipes, ...pantryIdeas, ...eggWhiteIdeas, ...varietyIdeas, ...breakfastIdeas, ...sweetIdeas, ...ideaRecipes, ...basicRecipes];
 
 export function getRecipeBySlug(slug: string): Recipe | undefined {
   return recipes.find((recipe) => recipe.slug === slug);
